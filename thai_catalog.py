@@ -4,7 +4,21 @@
 # Format per skill_id:
 # (titleTh, whatTh, whenTh, prompt, previewType, accent, previewCaption)
 THAI_CATALOG = {
-    # === 001-015: CORE ===
+    # === 001-017: CORE ===
+    "minecraft-stickman": (
+        "สร้างคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps (Style 3 + เสียงเกมแท้)",
+        "สร้างคลิปสั้นเล่าเรื่อง Minecraft 3D แนวตั้ง 9:16 60fps ด้วย Three.js + HyperFrames ใช้ตัวละคร Style 3 (หน้า cel-shade + แขนขา Line Animation + ผ้าพันคอส้ม + ขอบสติกเกอร์ขาว) คู่เท็กซ์เจอร์ & เสียงเกมแท้จาก Mojang 100%, สลับมุม POV/Crafting, Top-Safe YouTube Shorts HUD, ซับ Kanit Black 1-2 คำ และซิงก์เสียงพากย์ ElevenLabs",
+        "เหมาะเมื่ออยากทำคลิปซีรีส์ Minecraft สติ๊กแมนแนวตั้ง 60fps เช่น 3 หัวใจ Hardcore, รองเท้ากระโดดสูง, โลกทรงกลม หรือเอาชีวิตรอดในนรก",
+        "ใช้สกิล minecraft-stickman ทำคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps เรื่อง... ส่งบทพากย์ ElevenLabs มาให้เจนก่อนเลยครับ",
+        "reel916", "#22c55e", "9:16 • 60fps • Style 3 + Mojang SFX"
+    ),
+    "minecraft-stickman-cover": (
+        "ทำปกคลิป 9:16 สไตล์ C คลีนโมเดิร์น + แคปชั่น YouTube Shorts",
+        "ออกแบบปกคลิป 9:16 (1080×1920) สไตล์ C ประจำช่องด้วยฟอนต์ LINE Seed Sans TH Bold/Heavy สีขาวล้วนไร้เส้นขอบดำ + เงานุ่มลึก, ป้ายแคปซูลเรืองแสง Bai Jamjuree, เฟรม 3D จริงจากคลิป, สติกเกอร์ไอเทมพิกเซล Minecraft ขอบขาว และแถมชื่อคลิป แคปชั่น + คอมเมนต์ปักหมุดพร้อมโพสต์",
+        "เหมาะเมื่อทำคลิป Minecraft สติ๊กแมนเสร็จแล้วอยากได้ปก 9:16 คุมโทนช่องสวยคลีน พร้อมแคปชั่นลง Shorts / TikTok / Reels ทันที",
+        "ใช้สกิล minecraft-stickman-cover ทำปก 9:16 สไตล์ C พร้อมชื่อคลิปและแคปชั่นให้คลิปนี้ครับ",
+        "canvasart", "#38bdf8", "1080×1920 • Style C Clean Editorial"
+    ),
     "ai100dohype": (
         "ตัดต่อคลิปพูดหน้ากล้อง + โมชั่น 60fps สไตล์ ai100dohype",
         "ตัดต่อคลิปพูดหน้ากล้องแนวตั้ง 9:16 60fps ด้วย HyperFrames + GSAP ตัดช่วงเงียบอัตโนมัติ (-14 LUFS) จัดเฟรมแยกจอตามใบหน้า ซับ Rising Blur-In และซีนโมชั่นครบ 7 แบบ",

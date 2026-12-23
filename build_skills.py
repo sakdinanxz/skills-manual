@@ -28,6 +28,16 @@ SKILL_ROOTS = [
 
 # Core / flagship Thai summaries & custom quick-start prompts for Sakdinan's main workflows
 FEATURED_META = {
+    "minecraft-stickman": {
+        "cat": "core",
+        "thai": "สร้างคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps (ตัวละคร Style 3 + เท็กซ์เจอร์ & เสียงเกม Mojang แท้ + Top-Safe YouTube Shorts HUD + ซับ Kanit Black 1-2 คำ + ซิงก์เสียง ElevenLabs)",
+        "prompt": "ใช้สกิล minecraft-stickman ทำคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps เรื่อง... ส่งบทพากย์ ElevenLabs มาให้เจนก่อนเลยครับ",
+    },
+    "minecraft-stickman-cover": {
+        "cat": "core",
+        "thai": "ออกแบบปกคลิป 9:16 สไตล์ C (Minimal Clean Editorial) พาดหัวขาวคลีน LINE Seed TH ไร้ขอบดำ + ป้ายแคปซูลเรืองแสง + สติกเกอร์ไอเทมพิกเซล Minecraft แท้ พร้อมชื่อคลิป แคปชั่น และคอมเมนต์ปักหมุด",
+        "prompt": "ใช้สกิล minecraft-stickman-cover ทำปก 9:16 สไตล์ C + ชื่อคลิปและแคปชั่น YouTube Shorts ให้คลิปนี้ครับ",
+    },
     "ai100dohype": {
         "cat": "core",
         "thai": "ตัดต่อคลิปพูดหน้ากล้อง + โมชั่น 9:16 60fps ด้วย HyperFrames + GSAP สไตล์ ai100dohype (ตัดช่องว่าง -14 LUFS, ซับ Rising Blur-In, 7 ซีนโมชั่น)",
