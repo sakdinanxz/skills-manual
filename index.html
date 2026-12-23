@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คลังคู่มือ Skills ทั้งหมด — Skills Handbook</title>
+  <title>คลังคู่มือ Skills ทั้งหมด — คำอธิบายไทย + พรีวิวทุกสกิล</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -37,7 +37,7 @@
       --code-ink: #e5ecf6;
       --inline-code-bg: #ebeff6;
       --inline-code-ink: #1e3a8a;
-      --backdrop: rgba(15, 23, 42, 0.42);
+      --backdrop: rgba(15, 23, 42, 0.48);
       --font-display: 'LINESeedTH', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Noto Sans Thai', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -66,7 +66,7 @@
       --code-ink: #e2e8f0;
       --inline-code-bg: #222c3e;
       --inline-code-ink: #93c5fd;
-      --backdrop: rgba(2, 6, 14, 0.68);
+      --backdrop: rgba(2, 6, 14, 0.72);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -80,19 +80,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input {
-      font-family: inherit;
-      color: inherit;
-    }
-
+    button, input { font-family: inherit; color: inherit; }
     a { color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Shell Layout */
+    /* Shell */
     .shell {
       display: grid;
       grid-template-columns: var(--rail-w) minmax(0, 1fr);
@@ -110,7 +102,7 @@
       display: flex;
       flex-direction: column;
       padding: 20px 14px 16px;
-      gap: 16px;
+      gap: 15px;
       z-index: 40;
     }
 
@@ -156,9 +148,7 @@
       border-color: var(--border-strong);
     }
 
-    .rail-search {
-      position: relative;
-    }
+    .rail-search { position: relative; }
 
     .rail-search input {
       width: 100%;
@@ -209,11 +199,7 @@
       margin-bottom: 4px;
     }
 
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
 
     .nav-item {
       width: 100%;
@@ -233,40 +219,13 @@
       transition: background 0.12s ease, color 0.12s ease;
     }
 
-    .nav-item:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
+    .nav-item:hover { background: var(--surface-subtle); color: var(--ink); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 
-    .nav-item.active {
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      font-weight: 600;
-    }
-
-    .nav-item-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .nav-item-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-count {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      flex: 0 0 auto;
-    }
-
-    .nav-item.active .nav-count {
-      color: var(--accent-ink);
-    }
+    .nav-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .nav-item-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-count { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); flex: 0 0 auto; }
+    .nav-item.active .nav-count { color: var(--accent-ink); }
 
     .rail-footer {
       margin-top: auto;
@@ -279,36 +238,21 @@
       color: var(--ink-muted);
     }
 
-    .rail-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .rail-links a {
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .rail-links a:hover {
-      text-decoration: underline;
-    }
+    .rail-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .rail-links a { text-decoration: none; font-weight: 500; }
+    .rail-links a:hover { text-decoration: underline; }
 
     /* Main Workspace */
-    .workspace {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .workspace { min-width: 0; display: flex; flex-direction: column; }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 25;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 28px;
+      padding: 14px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -316,35 +260,12 @@
       gap: 14px;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mobile-menu-btn { display: none; }
+    .cat-heading { font-family: var(--font-display); font-size: 22px; line-height: 1.2; }
+    .cat-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
 
-    .mobile-menu-btn {
-      display: none;
-    }
-
-    .cat-heading {
-      font-family: var(--font-display);
-      font-size: 22px;
-      line-height: 1.2;
-    }
-
-    .cat-desc {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .seg-group {
       display: inline-flex;
@@ -365,25 +286,113 @@
       cursor: pointer;
     }
 
-    .seg-btn.active {
-      background: var(--accent);
-      color: #fff;
+    .seg-btn.active { background: var(--accent); color: #fff; }
+    .result-meta { font-size: 12.5px; color: var(--ink-muted); padding: 0 4px; }
+
+    /* Content */
+    .content { padding: 20px 28px 64px; max-width: 1320px; width: 100%; }
+
+    /* Visual Cards Grid (Default) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
     }
 
-    .result-meta {
-      font-size: 12.5px;
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-body {
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .skill-th-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .cmd-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-ink);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .cat-tag {
+      font-size: 11px;
       color: var(--ink-muted);
-      padding: 0 4px;
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
     }
 
-    /* Directory Content */
-    .content {
-      padding: 20px 28px 64px;
-      max-width: 1180px;
-      width: 100%;
+    .featured-dot {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--star);
+      background: var(--star-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
     }
 
-    /* List Index View (Default) */
+    .skill-what {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .skill-when {
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 6px 9px;
+      line-height: 1.45;
+    }
+
+    .card-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    /* Compact List View with Thumbnail Preview */
     .index-list {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -393,93 +402,20 @@
 
     .skill-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: 168px minmax(0, 1fr) auto;
       gap: 16px;
       align-items: center;
-      padding: 15px 18px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: background 0.1s ease;
     }
 
-    .skill-row:last-child {
-      border-bottom: none;
-    }
+    .skill-row:last-child { border-bottom: none; }
+    .skill-row:hover { background: var(--surface-hover); }
 
-    .skill-row:hover {
-      background: var(--surface-hover);
-    }
-
-    .skill-row-main {
-      min-width: 0;
-    }
-
-    .skill-row-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-
-    .skill-name {
-      font-family: var(--font-display);
-      font-size: 16px;
-      color: var(--ink);
-    }
-
-    .cmd-pill {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: var(--inline-code-bg);
-      color: var(--inline-code-ink);
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-
-    .cat-tag {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      background: var(--surface-subtle);
-      padding: 2px 8px;
-      border-radius: 5px;
-    }
-
-    .featured-dot {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--star);
-      background: var(--star-soft);
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-
-    .skill-summary {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      max-width: 78ch;
-    }
-
-    .skill-meta-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .skill-row-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 0 0 auto;
-    }
+    .skill-row-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .skill-row-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 
     .btn-sm {
       border: 1px solid var(--border);
@@ -494,21 +430,12 @@
       transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
 
-    .btn-sm:hover {
-      background: var(--surface-subtle);
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-
-    .btn-sm.copied {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: var(--success);
-    }
+    .btn-sm:hover { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink); }
+    .btn-sm.copied { background: var(--success-soft); border-color: var(--success); color: var(--success); }
 
     .btn-pin {
-      width: 32px;
-      height: 32px;
+      width: 31px;
+      height: 31px;
       padding: 0;
       display: inline-flex;
       align-items: center;
@@ -516,516 +443,533 @@
       font-size: 15px;
     }
 
-    .btn-pin.pinned {
-      background: var(--star-soft);
-      border-color: var(--star);
-      color: var(--star);
+    .btn-pin.pinned { background: var(--star-soft); border-color: var(--star); color: var(--star); }
+
+    /* ============================================================
+       LIVE VISUAL PREVIEW STAGE (28 Distinct Animated Archetypes)
+       ============================================================ */
+    .pv-stage {
+      position: relative;
+      height: 146px;
+      background: #0f131d;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+      --pv-accent: #3b82f6;
     }
 
-    /* Compact Grid View */
-    .index-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
+    .pv-stage.pv-thumb {
+      height: 92px;
+      width: 168px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
     }
 
-    .index-grid .skill-row {
+    .pv-stage.pv-hero {
+      height: 210px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .pv-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--pv-accent) 26%, transparent), transparent 62%);
+      pointer-events: none;
+    }
+
+    .pv-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(248, 250, 252, 0.92);
+      background: rgba(11, 15, 25, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 7px;
+      border-radius: 5px;
+      max-width: calc(100% - 20px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pv-thumb .pv-badge { display: none; }
+
+    .pv-live-dot {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: rgba(241, 245, 249, 0.75);
+      background: rgba(11, 15, 25, 0.65);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .pv-live-dot i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pv-accent);
+      display: inline-block;
+      animation: pvPulse 1.8s ease-in-out infinite;
+    }
+
+    .pv-thumb .pv-live-dot { display: none; }
+
+    /* Keyframes */
+    @keyframes pvPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+    @keyframes pvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes pvScan { 0% { left: 8%; } 100% { left: 90%; } }
+    @keyframes pvZoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes pvRise { 0% { opacity: 0.25; transform: translateY(5px); } 30%, 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0.25; transform: translateY(-3px); } }
+    @keyframes pvBar1 { 0%, 100% { width: 78%; } 50% { width: 92%; } }
+    @keyframes pvBar2 { 0%, 100% { width: 58%; } 50% { width: 76%; } }
+    @keyframes pvBar3 { 0%, 100% { width: 42%; } 50% { width: 64%; } }
+    @keyframes pvEq { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
+    @keyframes pvSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pvSlideX { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+    @keyframes pvBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes pvHue { 0%, 100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(36deg); } }
+    @keyframes pvScroll { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+    /* 1. Reel 9:16 & Shopee */
+    .pv-phone {
+      width: 68px;
+      height: 112px;
+      border-radius: 11px;
+      background: linear-gradient(160deg, #1e293b, #0f172a);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      align-items: center;
       justify-content: space-between;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      padding: 16px;
-      gap: 12px;
+      padding: 8px 6px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    .pv-hero .pv-phone { width: 92px; height: 154px; }
+    .pv-thumb .pv-phone { width: 44px; height: 72px; padding: 5px 4px; }
+    .pv-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fde68a, var(--pv-accent));
+      animation: pvZoom 2.8s ease-in-out infinite;
+    }
+    .pv-subline {
+      width: 92%; text-align: center;
+      font-family: var(--font-display); font-size: 9px; line-height: 1.15;
+      color: #111; background: #facc15; padding: 2px 4px; border-radius: 4px;
+      animation: pvRise 2.4s ease-in-out infinite;
+    }
+    .pv-side-cards {
+      display: flex; flex-direction: column; gap: 6px; margin-left: 12px;
+    }
+    .pv-mini-pill {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-left: 3px solid var(--pv-accent);
+      color: #e2e8f0; font-size: 10.5px; padding: 4px 8px; border-radius: 6px;
+      white-space: nowrap;
+    }
+    .pv-thumb .pv-side-cards { display: none; }
+
+    /* 2. CapCut Timeline */
+    .pv-timeline {
+      width: 84%; max-width: 290px; position: relative;
+      display: flex; flex-direction: column; gap: 6px; padding: 8px 0;
+    }
+    .pv-track {
+      height: 14px; border-radius: 4px; background: rgba(255,255,255,0.07);
+      display: flex; gap: 4px; padding: 2px; overflow: hidden;
+    }
+    .pv-clip { border-radius: 3px; height: 100%; }
+    .pv-playhead {
+      position: absolute; top: 0; bottom: 0; width: 2px;
+      background: #facc15; box-shadow: 0 0 8px #facc15;
+      animation: pvScan 3.4s linear infinite;
     }
 
-    .index-grid .skill-row:hover {
-      border-color: var(--border-strong);
-      background: var(--surface);
+    /* 3. Browser Scroll / Figma / Retro Desktop */
+    .pv-window {
+      width: 82%; max-width: 270px; height: 96px;
+      border-radius: 9px; background: #182030;
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .pv-hero .pv-window { max-width: 380px; height: 142px; }
+    .pv-thumb .pv-window { height: 66px; }
+    .pv-win-bar {
+      height: 18px; background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 4px; padding: 0 8px;
+    }
+    .pv-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+    .pv-win-body { flex: 1; padding: 8px 10px; overflow: hidden; position: relative; }
+    .pv-scroll-inner { display: flex; flex-direction: column; gap: 6px; animation: pvScroll 3.8s ease-in-out infinite; }
+    .pv-block { height: 18px; border-radius: 5px; background: rgba(255,255,255,0.1); }
+    .pv-block.accent { background: linear-gradient(90deg, var(--pv-accent), color-mix(in srgb, var(--pv-accent) 45%, #fff)); height: 28px; }
+
+    /* 4. Chart Bars */
+    .pv-bars {
+      width: 80%; max-width: 260px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .pv-bar-row { display: flex; align-items: center; gap: 8px; }
+    .pv-bar-track { flex: 1; height: 12px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+    .pv-bar-fill { height: 100%; border-radius: 4px; background: var(--pv-accent); }
+    .pv-bar-fill.b1 { animation: pvBar1 2.8s ease-in-out infinite; }
+    .pv-bar-fill.b2 { animation: pvBar2 3.1s ease-in-out infinite; opacity: 0.78; }
+    .pv-bar-fill.b3 { animation: pvBar3 2.5s ease-in-out infinite; opacity: 0.56; }
+
+    /* 5. Kinetic Text */
+    .pv-kinetic {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: var(--font-display); color: #fff; text-align: center;
+    }
+    .pv-kinetic .k1 { font-size: 20px; line-height: 1.05; animation: pvRise 2.2s ease-in-out infinite; }
+    .pv-kinetic .k2 { font-size: 13px; color: var(--pv-accent); letter-spacing: 0.06em; animation: pvSlideX 2.6s ease-in-out infinite; }
+    .pv-thumb .pv-kinetic .k1 { font-size: 13px; }
+    .pv-thumb .pv-kinetic .k2 { font-size: 9px; }
+
+    /* 6. Countdown */
+    .pv-clock {
+      display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-weight: 700;
+    }
+    .pv-digit {
+      background: #1c2436; border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; font-size: 26px; padding: 6px 10px; border-radius: 8px;
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,0.15);
+    }
+    .pv-digit.pulse { color: var(--pv-accent); animation: pvPulse 1s steps(2) infinite; }
+    .pv-thumb .pv-digit { font-size: 15px; padding: 3px 6px; }
+
+    /* 7. Captions */
+    .pv-caps {
+      display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap;
+      font-family: var(--font-display); font-size: 16px; color: #e2e8f0; padding: 0 12px;
+    }
+    .pv-cap-hl {
+      background: var(--pv-accent); color: #fff; padding: 2px 8px; border-radius: 6px;
+      animation: pvZoom 1.6s ease-in-out infinite;
+    }
+    .pv-thumb .pv-caps { font-size: 11px; gap: 3px; }
+
+    /* 8. Lower Third (Alpha Checker) */
+    .pv-stage.pv-alpha {
+      background-color: #1a2232;
+      background-image:
+        linear-gradient(45deg, #232d42 25%, transparent 25%),
+        linear-gradient(-45deg, #232d42 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #232d42 75%),
+        linear-gradient(-45deg, transparent 75%, #232d42 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .pv-strap {
+      display: flex; align-items: stretch; border-radius: 6px; overflow: hidden;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(255,255,255,0.2);
+      animation: pvSlideX 3s ease-in-out infinite;
+    }
+    .pv-strap-bar { width: 5px; background: var(--pv-accent); }
+    .pv-strap-txt { padding: 7px 12px; color: #fff; font-size: 12px; line-height: 1.25; }
+    .pv-strap-txt small { display: block; color: #94a3b8; font-size: 10px; }
+
+    /* 9. Shader / Aurora */
+    .pv-shader-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 24% 30%, var(--pv-accent), transparent 55%),
+        radial-gradient(circle at 78% 72%, #38bdf8, transparent 58%),
+        radial-gradient(circle at 55% 20%, #a855f7, transparent 52%),
+        #0b1020;
+      animation: pvHue 5s ease-in-out infinite;
+    }
+    .pv-shader-orb {
+      position: relative; z-index: 2; width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+      animation: pvFloat 3s ease-in-out infinite;
     }
 
-    .index-grid .skill-summary {
-      -webkit-line-clamp: 3;
+    /* 10. Music Video & Voice Equalizer */
+    .pv-eq {
+      display: flex; align-items: flex-end; gap: 5px; height: 54px;
+    }
+    .pv-eq span {
+      width: 7px; height: 100%; border-radius: 4px;
+      background: linear-gradient(180deg, #fff, var(--pv-accent));
+      transform-origin: bottom;
+      animation: pvEq 1.1s ease-in-out infinite;
+    }
+    .pv-eq span:nth-child(2) { animation-delay: 0.15s; }
+    .pv-eq span:nth-child(3) { animation-delay: 0.3s; }
+    .pv-eq span:nth-child(4) { animation-delay: 0.08s; }
+    .pv-eq span:nth-child(5) { animation-delay: 0.42s; }
+    .pv-eq span:nth-child(6) { animation-delay: 0.22s; }
+    .pv-eq span:nth-child(7) { animation-delay: 0.35s; }
+
+    /* 11. Vox Paper Board */
+    .pv-paper {
+      width: 80%; max-width: 250px; background: #f3efe6; color: #1f2937;
+      border-radius: 6px; padding: 10px 12px; position: relative;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4); transform: rotate(-1.5deg);
+    }
+    .pv-paper-line { height: 6px; background: #cbd5e1; border-radius: 3px; margin: 5px 0; }
+    .pv-paper-hl {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      border: 2px solid var(--pv-accent); font-family: var(--font-display);
+      font-size: 11px; color: #111827; background: rgba(250, 204, 21, 0.32);
+      animation: pvZoom 2.4s ease-in-out infinite;
     }
 
-    .index-grid .skill-row-actions {
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    /* 12. Terminal */
+    .pv-term {
+      width: 84%; max-width: 280px; background: #0a0e16; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px; padding: 9px 11px; font-family: var(--font-mono); font-size: 11px; color: #cbd5e1;
+      line-height: 1.5;
     }
+    .pv-term .t-ok { color: #4ade80; }
+    .pv-term .t-cmd { color: var(--pv-accent); }
+    .pv-cursor { display: inline-block; width: 6px; height: 11px; background: #fff; vertical-align: middle; animation: pvBlink 1s step-end infinite; }
+
+    /* 13. Workflow Nodes */
+    .pv-nodes { display: flex; align-items: center; gap: 6px; }
+    .pv-node {
+      padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #f8fafc;
+    }
+    .pv-node.active { background: var(--pv-accent); border-color: var(--pv-accent); animation: pvPulse 2s ease-in-out infinite; }
+    .pv-arrow { color: rgba(255,255,255,0.45); font-size: 12px; }
+
+    /* 14. Text Diff (Humanizer) */
+    .pv-diff { display: flex; flex-direction: column; gap: 6px; width: 82%; max-width: 260px; font-size: 11px; }
+    .pv-diff-old { background: rgba(239,68,68,0.16); border-left: 3px solid #ef4444; color: #fca5a5; padding: 4px 8px; border-radius: 4px; text-decoration: line-through; }
+    .pv-diff-new { background: rgba(34,197,94,0.16); border-left: 3px solid #22c55e; color: #bbf7d0; padding: 5px 8px; border-radius: 4px; }
+
+    /* 15. Canva / Poster / Doc / Sheet / Calendar / Gmail / DevTools / Publish / Broll */
+    .pv-artboard {
+      width: 140px; height: 92px; background: #fff; border-radius: 6px; padding: 8px;
+      position: relative; border: 2px solid var(--pv-accent); color: #111827;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .pv-handle {
+      position: absolute; width: 7px; height: 7px; background: #fff; border: 2px solid var(--pv-accent); border-radius: 2px;
+    }
+    .pv-sheet-grid {
+      width: 80%; max-width: 250px; background: #fff; border-radius: 7px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .pv-sheet-head { background: var(--pv-accent); color: #fff; font-family: var(--font-mono); font-size: 10px; padding: 4px 8px; }
+    .pv-sheet-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e2e8f0; }
+    .pv-sheet-cells span { background: #fff; color: #334155; font-size: 10px; padding: 4px 6px; font-family: var(--font-mono); }
+
+    .pv-chat-stack { display: flex; flex-direction: column; gap: 6px; width: 78%; max-width: 240px; }
+    .pv-bubble { padding: 5px 9px; border-radius: 10px; font-size: 11px; max-width: 82%; }
+    .pv-bubble.in { background: rgba(255,255,255,0.12); color: #e2e8f0; align-self: flex-start; }
+    .pv-bubble.out { background: var(--pv-accent); color: #fff; align-self: flex-end; animation: pvRise 2.6s ease-in-out infinite; }
+
+    .pv-broll-grid { display: grid; grid-template-columns: repeat(3, 48px); gap: 5px; }
+    .pv-broll-cell { height: 32px; border-radius: 5px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); }
+    .pv-broll-cell.sel { border-color: var(--pv-accent); background: color-mix(in srgb, var(--pv-accent) 35%, #0f172a); animation: pvPulse 2s infinite; }
+
+    .pv-pub-row { display: flex; gap: 8px; }
+    .pv-pub-chip {
+      padding: 8px 10px; border-radius: 9px; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 11px; text-align: center;
+    }
+    .pv-pub-chip b { display: block; color: #4ade80; font-size: 10px; margin-top: 2px; }
+
+    .pv-svg-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .pv-svg-stage svg { max-width: 88%; max-height: 82%; overflow: visible; }
+    .pv-float { animation: pvFloat 3s ease-in-out infinite; }
+    .pv-spin-slow { transform-origin: center; animation: pvSpin 14s linear infinite; }
 
     /* Empty state */
     .empty-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 48px 24px;
-      text-align: center;
-      color: var(--ink-muted);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 48px 24px; text-align: center; color: var(--ink-muted);
     }
-
-    .empty-box h3 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .empty-box button {
-      margin-top: 14px;
-    }
+    .empty-box h3 { font-family: var(--font-display); font-size: 18px; color: var(--ink); margin-bottom: 6px; }
+    .empty-box button { margin-top: 14px; }
 
     /* Slide-over Manual Reader Sheet */
     .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop);
-      z-index: 80;
-      display: none;
-      justify-content: flex-end;
+      position: fixed; inset: 0; background: var(--backdrop);
+      z-index: 80; display: none; justify-content: flex-end;
     }
-
-    .sheet-backdrop.open {
-      display: flex;
-    }
+    .sheet-backdrop.open { display: flex; }
 
     .sheet {
-      width: min(860px, 100vw);
-      height: 100vh;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      width: min(860px, 100vw); height: 100vh;
+      background: var(--surface); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
     }
 
     .sheet-head {
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; background: var(--surface); flex: 0 0 auto;
+    }
+
+    .sheet-title-wrap { min-width: 0; }
+    .sheet-title { font-family: var(--font-display); font-size: 21px; line-height: 1.25; word-break: break-word; }
+    .sheet-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 6px; }
+    .sheet-head-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+
+    .sheet-body { flex: 1; overflow-y: auto; padding: 20px 26px 56px; }
+
+    .thai-explain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      background: var(--surface);
-      flex: 0 0 auto;
+      margin-bottom: 16px;
     }
 
-    .sheet-title-wrap {
-      min-width: 0;
+    .thai-explain-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
     }
 
-    .sheet-title {
+    .thai-explain-box h3 {
       font-family: var(--font-display);
-      font-size: 22px;
-      line-height: 1.25;
-      word-break: break-word;
+      font-size: 13.5px;
+      color: var(--accent-ink);
+      margin-bottom: 5px;
     }
 
-    .sheet-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .sheet-head-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 0 0 auto;
-    }
-
-    .sheet-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 22px 28px 56px;
+    .thai-explain-box p {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.6;
     }
 
     .quickstart-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
     }
-
-    .qs-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .qs-prompt-row {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-    }
-
+    .qs-label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 8px; }
+    .qs-prompt-row { display: flex; align-items: stretch; gap: 8px; }
     .qs-prompt {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 13.5px;
-      color: var(--ink);
-      word-break: break-word;
+      flex: 1; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 12px; font-size: 13.5px; color: var(--ink); word-break: break-word;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.14s ease;
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary.copied { background: var(--success); }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary.copied {
-      background: var(--success);
-    }
-
-    .triggers-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
+    .triggers-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .trigger-pill {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink-secondary);
-      padding: 3px 9px;
-      border-radius: 6px;
-      cursor: pointer;
+      font-family: var(--font-mono); font-size: 12px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--ink-secondary);
+      padding: 3px 9px; border-radius: 6px; cursor: pointer;
     }
-
-    .trigger-pill:hover {
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
+    .trigger-pill:hover { border-color: var(--accent); color: var(--accent-ink); }
 
     .meta-details {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
+      font-size: 12.5px; color: var(--ink-secondary);
     }
-
-    .meta-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
+    .meta-details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
     .meta-path {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 9px;
-      border-radius: 6px;
-      margin-top: 8px;
-      word-break: break-all;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--font-mono); font-size: 12px; background: var(--surface);
+      border: 1px solid var(--border); padding: 6px 9px; border-radius: 6px;
+      margin-top: 8px; word-break: break-all; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-
-    .subfiles-list {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .subfiles-list { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
     .subfile-chip {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 5px;
-      color: var(--ink-muted);
+      font-family: var(--font-mono); font-size: 11.5px; background: var(--surface);
+      border: 1px solid var(--border); padding: 2px 8px; border-radius: 5px; color: var(--ink-muted);
     }
 
-    .toc-box {
-      background: var(--surface-subtle);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 22px;
-    }
+    .toc-box { background: var(--surface-subtle); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; }
+    .toc-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .toc-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .toc-links a { font-size: 13px; text-decoration: none; color: var(--ink-secondary); }
+    .toc-links a:hover { color: var(--accent-ink); text-decoration: underline; }
 
-    .toc-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .toc-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-    }
-
-    .toc-links a {
-      font-size: 13px;
-      text-decoration: none;
-      color: var(--ink-secondary);
-    }
-
-    .toc-links a:hover {
-      color: var(--accent-ink);
-      text-decoration: underline;
-    }
-
-    /* Markdown Reader Prose */
-    .md-prose {
-      max-width: 72ch;
-      font-size: 15px;
-      line-height: 1.75;
-      color: var(--ink);
-    }
-
-    .md-prose h1 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      line-height: 1.3;
-      margin: 26px 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    /* Markdown Reader */
+    .md-prose { max-width: 72ch; font-size: 15px; line-height: 1.75; color: var(--ink); }
+    .md-prose h1 { font-family: var(--font-display); font-size: 23px; line-height: 1.3; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
     .md-prose h1:first-child { margin-top: 0; }
-
-    .md-prose h2 {
-      font-family: var(--font-display);
-      font-size: 19px;
-      line-height: 1.35;
-      margin: 26px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .md-prose h3 {
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      margin: 20px 0 8px;
-    }
-
-    .md-prose h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 16px 0 6px;
-    }
-
-    .md-prose p {
-      margin: 10px 0;
-    }
-
-    .md-prose ul, .md-prose ol {
-      margin: 10px 0 12px 22px;
-    }
-
-    .md-prose li {
-      margin: 5px 0;
-    }
-
+    .md-prose h2 { font-family: var(--font-display); font-size: 18.5px; line-height: 1.35; margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .md-prose h3 { font-family: var(--font-display); font-size: 16px; margin: 18px 0 8px; }
+    .md-prose h4 { font-size: 15px; font-weight: 700; margin: 14px 0 6px; }
+    .md-prose p { margin: 10px 0; }
+    .md-prose ul, .md-prose ol { margin: 10px 0 12px 22px; }
+    .md-prose li { margin: 5px 0; }
     .md-prose blockquote {
-      margin: 14px 0;
-      padding: 10px 14px;
-      border-left: 3px solid var(--accent);
-      background: var(--accent-soft);
-      border-radius: 0 8px 8px 0;
-      color: var(--ink);
+      margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--accent);
+      background: var(--accent-soft); border-radius: 0 8px 8px 0;
     }
-
-    .md-prose blockquote p {
-      margin: 4px 0;
-    }
-
+    .md-prose blockquote p { margin: 4px 0; }
     .md-prose code {
-      font-family: var(--font-mono);
-      font-size: 0.86em;
-      background: var(--inline-code-bg);
-      color: var(--inline-code-ink);
-      padding: 2px 5px;
-      border-radius: 4px;
+      font-family: var(--font-mono); font-size: 0.86em;
+      background: var(--inline-code-bg); color: var(--inline-code-ink); padding: 2px 5px; border-radius: 4px;
     }
-
     .code-wrap {
-      position: relative;
-      margin: 14px 0;
-      border-radius: 9px;
-      overflow: hidden;
-      background: var(--code-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative; margin: 14px 0; border-radius: 9px; overflow: hidden;
+      background: var(--code-bg); border: 1px solid rgba(255,255,255,0.08);
     }
-
     .code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: #94a3b8;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px; background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-family: var(--font-mono); font-size: 11.5px; color: #94a3b8;
     }
-
     .code-copy {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #cbd5e1;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      cursor: pointer;
+      background: transparent; border: 1px solid rgba(255,255,255,0.16); color: #cbd5e1;
+      font-size: 11px; padding: 2px 8px; border-radius: 5px; cursor: pointer;
     }
+    .code-copy:hover { background: rgba(255,255,255,0.1); }
+    .md-prose pre { padding: 13px 15px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--code-ink); margin: 0; }
+    .md-prose pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .md-prose hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+    .md-table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 8px; }
+    .md-prose table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .md-prose th, .md-prose td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .md-prose th { background: var(--surface-subtle); font-weight: 600; }
+    .md-prose tr:last-child td { border-bottom: none; }
 
-    .code-copy:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .md-prose pre {
-      padding: 13px 15px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--code-ink);
-      margin: 0;
-    }
-
-    .md-prose pre code {
-      background: transparent;
-      color: inherit;
-      padding: 0;
-      font-size: inherit;
-    }
-
-    .md-prose hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 22px 0;
-    }
-
-    .md-table-wrap {
-      overflow-x: auto;
-      margin: 14px 0;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .md-prose table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    .md-prose th, .md-prose td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .md-prose th {
-      background: var(--surface-subtle);
-      font-weight: 600;
-    }
-
-    .md-prose tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Mobile Rail Overlay */
-    .rail-overlay {
-      display: none;
-    }
-
+    /* Mobile */
+    .rail-overlay { display: none; }
     @media (max-width: 900px) {
-      .shell {
-        grid-template-columns: 1fr;
-      }
-
+      .shell { grid-template-columns: 1fr; }
       .rail {
-        position: fixed;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: min(300px, 86vw);
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-        z-index: 70;
+        position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 86vw);
+        transform: translateX(-100%); transition: transform 0.2s ease; z-index: 70;
       }
-
-      .rail.open {
-        transform: translateX(0);
-      }
-
-      .rail-overlay.open {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: var(--backdrop);
-        z-index: 65;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .topbar {
-        padding: 14px 16px;
-      }
-
-      .content {
-        padding: 14px 16px 48px;
-      }
-
-      .skill-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 14px;
-      }
-
-      .skill-row-actions {
-        justify-content: flex-start;
-      }
-
-      .sheet-head {
-        padding: 14px 16px;
-      }
-
-      .sheet-body {
-        padding: 16px 16px 44px;
-      }
-
-      .qs-prompt-row {
-        flex-direction: column;
-      }
+      .rail.open { transform: translateX(0); }
+      .rail-overlay.open { display: block; position: fixed; inset: 0; background: var(--backdrop); z-index: 65; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 12px 16px; }
+      .content { padding: 14px 16px 48px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+      .pv-stage.pv-thumb { width: 100%; height: 120px; }
+      .thai-explain-grid { grid-template-columns: 1fr; }
+      .sheet-head { padding: 14px 16px; }
+      .sheet-body { padding: 16px 16px 44px; }
+      .qs-prompt-row { flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1048,7 +992,7 @@
 
       <div class="rail-search">
         <span class="s-icon">🔍</span>
-        <input id="search-input" type="search" placeholder="ค้นหาชื่อสกิล คำสั่ง หรือเนื้อหา..." autocomplete="off" />
+        <input id="search-input" type="search" placeholder="ค้นหาภาษาไทย ชื่อสกิล หรือคำสั่ง..." autocomplete="off" />
         <span class="s-kbd">/</span>
       </div>
 
@@ -1082,7 +1026,7 @@
           <button class="icon-btn mobile-menu-btn" id="btn-menu" aria-label="เปิดเมนูหมวดหมู่">☰</button>
           <div>
             <h1 class="cat-heading" id="active-title">ทั้งหมด</h1>
-            <p class="cat-desc" id="active-desc">รวมทุกสกิลที่ติดตั้งไว้บนเครื่องนี้</p>
+            <p class="cat-desc" id="active-desc">รวมทุกสกิลพร้อมคำอธิบายภาษาไทยและพรีวิวตัวอย่างงาน</p>
           </div>
         </div>
 
@@ -1094,14 +1038,14 @@
             <button class="seg-btn" data-sub="files" type="button">มีไฟล์แนบ</button>
           </div>
           <div class="seg-group" role="group" aria-label="รูปแบบการแสดงผล">
-            <button class="seg-btn active" data-view="list" type="button">รายการ</button>
-            <button class="seg-btn" data-view="grid" type="button">การ์ด</button>
+            <button class="seg-btn active" data-view="grid" type="button">การ์ดพรีวิว</button>
+            <button class="seg-btn" data-view="list" type="button">รายการ</button>
           </div>
         </div>
       </header>
 
       <main class="content">
-        <div id="skill-container" class="index-list"></div>
+        <div id="skill-container" class="cards-grid"></div>
       </main>
     </div>
   </div>
@@ -1124,6 +1068,19 @@
       </div>
 
       <div class="sheet-body" id="sheet-body">
+        <div id="sheet-preview-mount"></div>
+
+        <div class="thai-explain-grid">
+          <div class="thai-explain-box">
+            <h3>ใช้ทำอะไร</h3>
+            <p id="sheet-what"></p>
+          </div>
+          <div class="thai-explain-box">
+            <h3>เหมาะกับงานแบบไหน</h3>
+            <p id="sheet-when"></p>
+          </div>
+        </div>
+
         <div class="quickstart-box">
           <div class="qs-label">คำสั่งเรียกใช้งานด่วน (คลิกเพื่อคัดลอกไปวางในแชท)</div>
           <div class="qs-prompt-row">
@@ -1143,7 +1100,7 @@
         </details>
 
         <div class="toc-box" id="sheet-toc" style="display:none;">
-          <div class="toc-title">สารบัญคู่มือ</div>
+          <div class="toc-title">สารบัญคู่มือฉบับเต็ม</div>
           <div class="toc-links" id="sheet-toc-links"></div>
         </div>
 
@@ -1162,7 +1119,7 @@
         activeCat: "all",
         pinnedOnly: false,
         subFilter: "all",
-        viewMode: localStorage.getItem("skills-view") || "list",
+        viewMode: localStorage.getItem("skills-view") || "grid",
         search: "",
         pinned: new Set(JSON.parse(localStorage.getItem("skills-pinned") || "[]")),
         manualCache: new Map(),
@@ -1186,8 +1143,11 @@
         btnMenu: document.getElementById("btn-menu"),
         backdrop: document.getElementById("sheet-backdrop"),
         sheetBody: document.getElementById("sheet-body"),
+        sheetPreviewMount: document.getElementById("sheet-preview-mount"),
         sheetTitle: document.getElementById("sheet-title"),
         sheetBadges: document.getElementById("sheet-badges"),
+        sheetWhat: document.getElementById("sheet-what"),
+        sheetWhen: document.getElementById("sheet-when"),
         sheetPin: document.getElementById("sheet-pin"),
         sheetCopyMd: document.getElementById("sheet-copy-md"),
         sheetPrev: document.getElementById("sheet-prev"),
@@ -1217,7 +1177,6 @@
         el.btnTheme.textContent = next === "dark" ? "☀️" : "🌙";
       });
 
-      // Mobile drawer
       const toggleRail = (open) => {
         el.rail.classList.toggle("open", open);
         el.railOverlay.classList.toggle("open", open);
@@ -1225,7 +1184,6 @@
       el.btnMenu.addEventListener("click", () => toggleRail(true));
       el.railOverlay.addEventListener("click", () => toggleRail(false));
 
-      // Clipboard helper
       async function copyText(text, btn, doneLabel) {
         try {
           await navigator.clipboard.writeText(text);
@@ -1249,13 +1207,457 @@
       }
 
       function escapeHtml(s) {
-        return String(s)
+        return String(s ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
       }
 
+      /* ========================================================
+         LIVE VISUAL PREVIEW RENDERER (Covers all 220 skills)
+         ======================================================== */
+      function renderPreview(skill, sizeClass) {
+        const type = skill.previewType || "workflow";
+        const accent = skill.accent || "#3b82f6";
+        const cap = escapeHtml(skill.previewCaption || skill.id);
+        const sid = escapeHtml(skill.id);
+        let extraClass = "";
+        let inner = "";
+
+        switch (type) {
+          case "reel916":
+            inner = `
+              <div class="pv-phone">
+                <div style="font-size:8px;color:#94a3b8;font-family:var(--font-mono);">9:16 • 60fps</div>
+                <div class="pv-avatar"></div>
+                <div class="pv-subline">ซับเด้งตรงคำ</div>
+              </div>
+              <div class="pv-side-cards">
+                <div class="pv-mini-pill">ตัดช่วงเงียบอัตโนมัติ</div>
+                <div class="pv-mini-pill">ซูม + การ์ดโมชั่น</div>
+              </div>`;
+            break;
+
+          case "shopee":
+            inner = `
+              <div class="pv-phone">
+                <div style="font-size:8px;background:var(--pv-accent);color:#fff;padding:1px 5px;border-radius:4px;">HOT DEAL</div>
+                <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#fff,var(--pv-accent));animation:pvFloat 2.4s infinite;"></div>
+                <div class="pv-subline">ปักตะกร้าเลย!</div>
+              </div>
+              <div class="pv-side-cards">
+                <div class="pv-mini-pill">โชว์สเปก + ราคา</div>
+                <div class="pv-mini-pill">การ์ดรีวิว + ซับไทย</div>
+              </div>`;
+            break;
+
+          case "capcut":
+            inner = `
+              <div class="pv-timeline">
+                <div class="pv-track">
+                  <div class="pv-clip" style="width:34%;background:var(--pv-accent);"></div>
+                  <div class="pv-clip" style="width:28%;background:#38bdf8;"></div>
+                  <div class="pv-clip" style="width:36%;background:var(--pv-accent);opacity:.8;"></div>
+                </div>
+                <div class="pv-track">
+                  <div class="pv-clip" style="width:22%;background:#facc15;"></div>
+                  <div class="pv-clip" style="width:32%;background:#facc15;"></div>
+                  <div class="pv-clip" style="width:40%;background:#facc15;"></div>
+                </div>
+                <div class="pv-track">
+                  <div class="pv-clip" style="width:100%;background:#22c55e;opacity:.65;"></div>
+                </div>
+                <div class="pv-playhead"></div>
+              </div>`;
+            break;
+
+          case "scroll":
+            inner = `
+              <div class="pv-window">
+                <div class="pv-win-bar"><span class="pv-dot"></span><span class="pv-dot"></span><span class="pv-dot"></span></div>
+                <div class="pv-win-body">
+                  <div class="pv-scroll-inner">
+                    <div class="pv-block accent"></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                      <div class="pv-block"></div><div class="pv-block"></div>
+                    </div>
+                    <div class="pv-block"></div>
+                  </div>
+                </div>
+              </div>`;
+            break;
+
+          case "explainer3d":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 220 110" width="220" height="110">
+                  <g class="pv-float">
+                    <polygon points="110,18 172,46 110,74 48,46" fill="${accent}" fill-opacity="0.28" stroke="${accent}" stroke-width="2"/>
+                    <polygon points="48,46 110,74 110,94 48,66" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.5"/>
+                    <polygon points="172,46 110,74 110,94 172,66" fill="${accent}" fill-opacity="0.45" stroke="${accent}" stroke-width="1.5"/>
+                    <circle cx="110" cy="46" r="10" fill="#fff" fill-opacity="0.9"/>
+                  </g>
+                  <line x1="145" y1="32" x2="188" y2="18" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                  <rect x="172" y="10" width="42" height="15" rx="4" fill="#1e293b" stroke="${accent}"/>
+                  <text x="193" y="21" text-anchor="middle" fill="#f8fafc" font-size="8" font-family="monospace">3D SCENE</text>
+                </svg>
+              </div>`;
+            break;
+
+          case "motion":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 220 100" width="220" height="100">
+                  <path d="M22,78 C66,78 72,22 115,22 C158,22 162,68 198,32" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="22" cy="78" r="5" fill="#fff"/>
+                  <circle cx="115" cy="22" r="6" fill="${accent}" stroke="#fff" stroke-width="2" class="pv-float"/>
+                  <circle cx="198" cy="32" r="5" fill="#facc15"/>
+                  <line x1="22" y1="86" x2="198" y2="86" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                </svg>
+              </div>`;
+            break;
+
+          case "kinetic":
+            inner = `
+              <div class="pv-kinetic">
+                <div class="k1">WORD SLAM</div>
+                <div class="k2">KINETIC • TYPE • SYNC</div>
+              </div>`;
+            break;
+
+          case "chart":
+            inner = `
+              <div class="pv-bars">
+                <div class="pv-bar-row"><span style="font-size:10px;color:#94a3b8;width:24px;">#1</span><div class="pv-bar-track"><div class="pv-bar-fill b1"></div></div></div>
+                <div class="pv-bar-row"><span style="font-size:10px;color:#94a3b8;width:24px;">#2</span><div class="pv-bar-track"><div class="pv-bar-fill b2"></div></div></div>
+                <div class="pv-bar-row"><span style="font-size:10px;color:#94a3b8;width:24px;">#3</span><div class="pv-bar-track"><div class="pv-bar-fill b3"></div></div></div>
+              </div>`;
+            break;
+
+          case "countdown":
+            inner = `
+              <div class="pv-clock">
+                <span class="pv-digit">04</span>
+                <span style="color:#94a3b8;font-size:20px;">:</span>
+                <span class="pv-digit pulse">59</span>
+              </div>`;
+            break;
+
+          case "captions":
+            inner = `
+              <div class="pv-caps">
+                <span>พูดปุ๊บ</span>
+                <span class="pv-cap-hl">เด้งตรงคำ</span>
+                <span>อัตโนมัติ</span>
+              </div>`;
+            break;
+
+          case "lowerthird":
+            extraClass = " pv-alpha";
+            inner = `
+              <div class="pv-strap">
+                <div class="pv-strap-bar"></div>
+                <div class="pv-strap-txt"><strong>Sakdinan Studio</strong><small>Alpha Overlay • WebM / ProRes</small></div>
+              </div>`;
+            break;
+
+          case "mapdoc":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 220 105" width="220" height="105">
+                  <rect x="18" y="14" width="184" height="76" rx="8" fill="#111a2c" stroke="rgba(255,255,255,0.16)"/>
+                  <path d="M46,66 Q110,18 174,56" fill="none" stroke="${accent}" stroke-width="2.4" stroke-dasharray="5 4"/>
+                  <circle cx="46" cy="66" r="5" fill="#fff"/>
+                  <circle cx="174" cy="56" r="6" fill="${accent}" class="pv-float"/>
+                  <circle cx="174" cy="56" r="13" fill="none" stroke="${accent}" stroke-opacity="0.45"/>
+                </svg>
+              </div>`;
+            break;
+
+          case "noir":
+            inner = `
+              <div style="text-align:center;padding:0 16px;">
+                <div style="width:72px;height:2px;background:var(--pv-accent);margin:0 auto 10px;box-shadow:0 0 14px var(--pv-accent);"></div>
+                <div style="font-family:var(--font-display);font-size:15px;color:#f8fafc;letter-spacing:0.04em;animation:pvRise 2.8s infinite;">NIGHT • STORY</div>
+                <div style="font-size:10.5px;color:#94a3b8;margin-top:3px;">Atmospheric 9:16 Scene</div>
+              </div>`;
+            break;
+
+          case "phonechat":
+            inner = `
+              <div class="pv-chat-stack">
+                <div class="pv-bubble in">สรุปเรื่องนี้ใน 45 วิให้หน่อย</div>
+                <div class="pv-bubble out">จัดให้เลย พร้อมภาพแชท 3D!</div>
+              </div>`;
+            break;
+
+          case "ps1":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 220 105" width="220" height="105">
+                  <polygon points="110,16 156,82 64,82" fill="none" stroke="${accent}" stroke-width="2" class="pv-float"/>
+                  <line x1="110" y1="16" x2="110" y2="82" stroke="${accent}" stroke-opacity="0.5"/>
+                  <text x="20" y="24" fill="#ef4444" font-family="monospace" font-size="10">● VHS REC</text>
+                  <line x1="12" y1="54" x2="208" y2="54" stroke="rgba(255,255,255,0.14)" stroke-dasharray="8 4"/>
+                </svg>
+              </div>`;
+            break;
+
+          case "retrodesktop":
+            inner = `
+              <div class="pv-window" style="border-radius:3px;border:2px solid #cbd5e1;background:#1e293b;">
+                <div class="pv-win-bar" style="background:var(--pv-accent);color:#fff;font-family:monospace;font-size:9px;justify-content:space-between;">
+                  <span>SYS_101.EXE</span><span>[_][×]</span>
+                </div>
+                <div class="pv-win-body" style="font-family:monospace;font-size:10px;color:#e2e8f0;">
+                  &gt; LOAD EXPLAINER<br/>&gt; STATUS: OK <span class="pv-cursor"></span>
+                </div>
+              </div>`;
+            break;
+
+          case "stickman":
+            inner = `
+              <div class="pv-svg-stage" style="background:#f8fafc;">
+                <svg viewBox="0 0 180 100" width="180" height="100">
+                  <g stroke="#111827" stroke-width="3" stroke-linecap="round" fill="none" class="pv-float">
+                    <circle cx="90" cy="24" r="10"/>
+                    <line x1="90" y1="34" x2="90" y2="62"/>
+                    <line x1="90" y1="44" x2="68" y2="54"/>
+                    <line x1="90" y1="44" x2="114" y2="36"/>
+                    <line x1="90" y1="62" x2="74" y2="84"/>
+                    <line x1="90" y1="62" x2="106" y2="84"/>
+                  </g>
+                  <circle cx="124" cy="30" r="6" fill="${accent}"/>
+                </svg>
+              </div>`;
+            break;
+
+          case "vox":
+            inner = `
+              <div class="pv-paper">
+                <div class="pv-paper-hl">EVIDENCE • VOX</div>
+                <div class="pv-paper-line" style="width:92%;"></div>
+                <div class="pv-paper-line" style="width:68%;"></div>
+              </div>`;
+            break;
+
+          case "musicvideo":
+          case "voice":
+            inner = `
+              <div class="pv-eq">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>`;
+            break;
+
+          case "threejs":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 180 105" width="180" height="105">
+                  <ellipse cx="90" cy="54" rx="64" ry="20" fill="none" stroke="${accent}" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+                  <g class="pv-spin-slow">
+                    <rect x="70" y="34" width="40" height="40" rx="6" fill="${accent}" fill-opacity="0.25" stroke="${accent}" stroke-width="2"/>
+                    <rect x="78" y="26" width="40" height="40" rx="6" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="1.5"/>
+                  </g>
+                </svg>
+              </div>`;
+            break;
+
+          case "shader":
+            inner = `<div class="pv-shader-bg"></div><div class="pv-shader-orb"></div>`;
+            break;
+
+          case "particles":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 220 105" width="220" height="105">
+                  <g stroke="${accent}" stroke-opacity="0.45" stroke-width="1.2">
+                    <line x1="40" y1="70" x2="88" y2="34"/><line x1="88" y1="34" x2="146" y2="54"/>
+                    <line x1="146" y1="54" x2="182" y2="28"/><line x1="88" y1="34" x2="118" y2="82"/>
+                    <line x1="118" y1="82" x2="146" y2="54"/>
+                  </g>
+                  <g fill="#fff" class="pv-float">
+                    <circle cx="40" cy="70" r="4"/><circle cx="88" cy="34" r="5" fill="${accent}"/>
+                    <circle cx="146" cy="54" r="4.5"/><circle cx="182" cy="28" r="3.5" fill="${accent}"/>
+                    <circle cx="118" cy="82" r="4"/>
+                  </g>
+                </svg>
+              </div>`;
+            break;
+
+          case "canvasart":
+            inner = `
+              <div class="pv-svg-stage">
+                <svg viewBox="0 0 200 100" width="200" height="100">
+                  <rect x="34" y="16" width="54" height="54" rx="12" fill="${accent}" fill-opacity="0.3" stroke="${accent}" stroke-width="2" class="pv-float"/>
+                  <circle cx="122" cy="52" r="28" fill="#facc15" fill-opacity="0.24" stroke="#facc15" stroke-width="2"/>
+                  <path d="M52,78 Q102,20 162,72" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>`;
+            break;
+
+          case "canva":
+            inner = `
+              <div class="pv-artboard">
+                <span class="pv-handle" style="top:-4px;left:-4px;"></span>
+                <span class="pv-handle" style="top:-4px;right:-4px;"></span>
+                <span class="pv-handle" style="bottom:-4px;left:-4px;"></span>
+                <span class="pv-handle" style="bottom:-4px;right:-4px;"></span>
+                <div style="font-family:var(--font-display);font-size:12px;color:#0f172a;">Canva Design</div>
+                <div style="display:flex;gap:4px;">
+                  <span style="flex:1;height:28px;border-radius:4px;background:var(--pv-accent);opacity:.85;"></span>
+                  <span style="width:34px;height:28px;border-radius:4px;background:#e2e8f0;"></span>
+                </div>
+                <div style="height:6px;width:65%;background:#cbd5e1;border-radius:3px;"></div>
+              </div>`;
+            break;
+
+          case "poster":
+            inner = `
+              <div style="width:152px;height:90px;border-radius:8px;background:linear-gradient(135deg,#1e293b,color-mix(in srgb,var(--pv-accent) 42%,#0f172a));border:1px solid rgba(255,255,255,0.22);padding:10px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="width:24px;height:6px;background:var(--pv-accent);border-radius:3px;"></span>
+                  <span style="font-size:9px;color:#cbd5e1;font-family:monospace;">16:9</span>
+                </div>
+                <div style="font-family:var(--font-display);font-size:14px;color:#fff;line-height:1.15;">VISUAL IMPACT</div>
+              </div>`;
+            break;
+
+          case "figma":
+            inner = `
+              <div class="pv-artboard" style="background:#181e2c;color:#fff;">
+                <span class="pv-handle" style="top:-4px;left:-4px;"></span>
+                <span class="pv-handle" style="top:-4px;right:-4px;"></span>
+                <span class="pv-handle" style="bottom:-4px;left:-4px;"></span>
+                <span class="pv-handle" style="bottom:-4px;right:-4px;"></span>
+                <div style="font-family:monospace;font-size:9px;color:var(--pv-accent);">Frame • 1080×1920</div>
+                <div style="height:30px;border-radius:5px;background:rgba(255,255,255,0.12);border:1px dashed var(--pv-accent);"></div>
+                <div style="font-size:10px;color:#94a3b8;">Auto-Layout Motion</div>
+              </div>`;
+            break;
+
+          case "slides":
+            inner = `
+              <div class="pv-window" style="background:#fff;color:#0f172a;">
+                <div class="pv-win-bar" style="background:#f1f5f9;"><span class="pv-dot" style="background:var(--pv-accent);"></span><span style="font-size:9px;color:#64748b;margin-left:4px;">Slide 01 / 08</span></div>
+                <div class="pv-win-body">
+                  <div style="font-family:var(--font-display);font-size:12px;margin-bottom:6px;">Pitch Deck &amp; Slides</div>
+                  <div style="height:6px;width:85%;background:#cbd5e1;border-radius:3px;margin-bottom:5px;"></div>
+                  <div style="height:6px;width:62%;background:var(--pv-accent);opacity:.65;border-radius:3px;"></div>
+                </div>
+              </div>`;
+            break;
+
+          case "doc":
+            inner = `
+              <div style="width:128px;height:96px;background:#fff;border-radius:7px;padding:10px;border-top:4px solid var(--pv-accent);box-shadow:0 8px 18px rgba(0,0,0,0.35);">
+                <div style="height:8px;width:72%;background:#1e293b;border-radius:3px;margin-bottom:8px;"></div>
+                <div style="height:5px;width:100%;background:#cbd5e1;border-radius:2px;margin-bottom:5px;"></div>
+                <div style="height:5px;width:88%;background:#cbd5e1;border-radius:2px;margin-bottom:5px;"></div>
+                <div style="height:5px;width:64%;background:#cbd5e1;border-radius:2px;"></div>
+              </div>`;
+            break;
+
+          case "sheet":
+            inner = `
+              <div class="pv-sheet-grid">
+                <div class="pv-sheet-head">fx =SUM(B2:B10)</div>
+                <div class="pv-sheet-cells">
+                  <span>สินค้า</span><span>ยอดขาย</span><span>+24%</span>
+                  <span>A-01</span><span>12,400</span><span>✓</span>
+                  <span>B-02</span><span>18,900</span><span>✓</span>
+                </div>
+              </div>`;
+            break;
+
+          case "gmail":
+            inner = `
+              <div class="pv-window" style="background:#fff;color:#111827;">
+                <div class="pv-win-bar" style="background:#fef2f2;"><span style="color:#ea4335;font-weight:700;font-size:10px;">M</span><span style="font-size:9.5px;color:#475569;margin-left:4px;">Inbox • Gmail</span></div>
+                <div class="pv-win-body" style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:6px;font-size:10px;"><span style="width:6px;height:6px;border-radius:50%;background:#ea4335;"></span><b>สรุปงานลูกค้า</b></div>
+                  <div style="height:6px;width:82%;background:#e2e8f0;border-radius:3px;"></div>
+                  <div style="height:6px;width:66%;background:#e2e8f0;border-radius:3px;"></div>
+                </div>
+              </div>`;
+            break;
+
+          case "calendar":
+            inner = `
+              <div class="pv-sheet-grid">
+                <div class="pv-sheet-head">ตารางงานวันนี้</div>
+                <div style="padding:7px 8px;display:flex;flex-direction:column;gap:5px;background:#fff;">
+                  <div style="font-size:10px;background:#dbeafe;color:#1e40af;padding:3px 6px;border-radius:4px;">09:30 ประชุมวางแผน</div>
+                  <div style="font-size:10px;background:#fef3c7;color:#92400e;padding:3px 6px;border-radius:4px;">14:00 โฟกัสทำคลิป</div>
+                </div>
+              </div>`;
+            break;
+
+          case "devtools":
+            inner = `
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:54px;height:54px;border-radius:50%;border:4px solid var(--pv-accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:16px;font-weight:700;color:#4ade80;">99</div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="font-family:var(--font-mono);font-size:10.5px;color:#e2e8f0;">DevTools Audit</div>
+                  <div style="width:96px;height:6px;border-radius:3px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="width:88%;height:100%;background:#4ade80;"></div></div>
+                </div>
+              </div>`;
+            break;
+
+          case "terminal":
+            inner = `
+              <div class="pv-term">
+                <div><span class="t-cmd">$</span> run ${sid.slice(0, 18)}</div>
+                <div class="t-ok">✓ completed cleanly</div>
+                <div><span class="t-cmd">$</span> <span class="pv-cursor"></span></div>
+              </div>`;
+            break;
+
+          case "textdiff":
+            inner = `
+              <div class="pv-diff">
+                <div class="pv-diff-old">ไม่เพียงแค่ดี แต่ยังยอดเยี่ยม...</div>
+                <div class="pv-diff-new">ใช้งานง่าย ตรงประเด็น อ่านลื่นเหมือนคนเขียนจริง</div>
+              </div>`;
+            break;
+
+          case "publish":
+            inner = `
+              <div class="pv-pub-row">
+                <div class="pv-pub-chip">TikTok<b>✓ พร้อม</b></div>
+                <div class="pv-pub-chip">Reels<b>✓ พร้อม</b></div>
+                <div class="pv-pub-chip">Shorts<b>✓ พร้อม</b></div>
+              </div>`;
+            break;
+
+          case "broll":
+            inner = `
+              <div class="pv-broll-grid">
+                <div class="pv-broll-cell"></div><div class="pv-broll-cell sel"></div><div class="pv-broll-cell"></div>
+                <div class="pv-broll-cell"></div><div class="pv-broll-cell"></div><div class="pv-broll-cell"></div>
+              </div>`;
+            break;
+
+          default: // workflow
+            inner = `
+              <div class="pv-nodes">
+                <div class="pv-node">วางแผน</div>
+                <span class="pv-arrow">→</span>
+                <div class="pv-node active">ลงมือทำ</div>
+                <span class="pv-arrow">→</span>
+                <div class="pv-node">ตรวจผล</div>
+              </div>`;
+            break;
+        }
+
+        return `<div class="pv-stage ${sizeClass || ""}${extraClass}" style="--pv-accent:${escapeHtml(accent)};">
+          <span class="pv-live-dot"><i></i>LIVE</span>
+          ${inner}
+          <span class="pv-badge">${cap}</span>
+        </div>`;
+      }
+
+      /* Markdown Renderer */
       function slugify(text) {
         return text
           .replace(/[`*_~]/g, "")
@@ -1267,19 +1669,15 @@
 
       function renderInline(str) {
         let out = escapeHtml(str);
-        // Inline code first (protect content inside backticks)
         const codeTokens = [];
         out = out.replace(/`([^`\n]+)`/g, (_, code) => {
           const idx = codeTokens.length;
           codeTokens.push(`<code>${code}</code>`);
           return `\x00CODE${idx}\x00`;
         });
-        // Links [label](url)
         out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-        // Bold & italic
         out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
         out = out.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
-        // Restore inline code
         out = out.replace(/\x00CODE(\d+)\x00/g, (_, idx) => codeTokens[Number(idx)]);
         return out;
       }
@@ -1291,14 +1689,8 @@
 
         while (i < lines.length) {
           const line = lines[i];
+          if (!line.trim()) { i++; continue; }
 
-          // Blank line
-          if (!line.trim()) {
-            i++;
-            continue;
-          }
-
-          // Fenced code block
           const fence = line.match(/^(`{3,})(.*)$/);
           if (fence) {
             const marker = fence[1];
@@ -1310,32 +1702,27 @@
               i++;
             }
             if (i < lines.length) i++;
-            const rawCode = codeLines.join("\n");
             html.push(
-              `<div class="code-wrap"><div class="code-head"><span>${escapeHtml(lang)}</span><button class="code-copy" type="button">คัดลอก</button></div><pre><code>${escapeHtml(rawCode)}</code></pre></div>`
+              `<div class="code-wrap"><div class="code-head"><span>${escapeHtml(lang)}</span><button class="code-copy" type="button">คัดลอก</button></div><pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre></div>`
             );
             continue;
           }
 
-          // Horizontal rule
           if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line.trim())) {
             html.push("<hr />");
             i++;
             continue;
           }
 
-          // Heading
           const hm = line.match(/^(#{1,4})\s+(.+)$/);
           if (hm) {
             const lvl = hm[1].length;
             const txt = hm[2].trim();
-            const id = slugify(txt);
-            html.push(`<h${lvl} id="${escapeHtml(id)}">${renderInline(txt)}</h${lvl}>`);
+            html.push(`<h${lvl} id="${escapeHtml(slugify(txt))}">${renderInline(txt)}</h${lvl}>`);
             i++;
             continue;
           }
 
-          // Blockquote
           if (line.trim().startsWith(">")) {
             const qLines = [];
             while (i < lines.length && lines[i].trim().startsWith(">")) {
@@ -1346,10 +1733,8 @@
             continue;
           }
 
-          // GFM Table
           if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
-            const splitRow = (r) =>
-              r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+            const splitRow = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
             const headers = splitRow(line);
             i += 2;
             const rows = [];
@@ -1358,14 +1743,11 @@
               i++;
             }
             const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join("")}</tr></thead>`;
-            const tbody = `<tbody>${rows
-              .map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join("")}</tr>`)
-              .join("")}</tbody>`;
+            const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
             html.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
             continue;
           }
 
-          // Unordered list
           if (/^\s*[-*+]\s+/.test(line)) {
             const items = [];
             while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
@@ -1378,19 +1760,16 @@
             continue;
           }
 
-          // Ordered list
           if (/^\s*\d+\.\s+/.test(line)) {
             const items = [];
             while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-              const itemTxt = lines[i].replace(/^\s*\d+\.\s+/, "");
-              items.push(`<li>${renderInline(itemTxt)}</li>`);
+              items.push(`<li>${renderInline(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
               i++;
             }
             html.push(`<ol>${items.join("")}</ol>`);
             continue;
           }
 
-          // Paragraph
           const pLines = [];
           while (
             i < lines.length &&
@@ -1430,9 +1809,7 @@
 
       function renderSidebar() {
         const counts = { all: state.skills.length };
-        for (const s of state.skills) {
-          counts[s.category] = (counts[s.category] || 0) + 1;
-        }
+        for (const s of state.skills) counts[s.category] = (counts[s.category] || 0) + 1;
         el.catNav.innerHTML = state.categories
           .map((c) => {
             const active = !state.pinnedOnly && state.activeCat === c.id;
@@ -1457,7 +1834,10 @@
           const hay = [
             s.id,
             s.name,
+            s.titleTh,
             s.thaiSummary,
+            s.whenTh,
+            s.previewCaption,
             s.description,
             s.source,
             ...(s.triggers || []),
@@ -1472,7 +1852,6 @@
       function renderList() {
         computeFiltered();
 
-        // Update header text
         if (state.pinnedOnly) {
           el.activeTitle.textContent = "ที่ปักหมุดไว้";
           el.activeDesc.textContent = "สกิลที่คุณกดดาวเก็บไว้เรียกใช้งานบ่อย";
@@ -1483,12 +1862,11 @@
         }
 
         el.resultMeta.textContent = `แสดง ${state.filtered.length} จาก ${state.skills.length} สกิล`;
-        el.container.className = state.viewMode === "grid" ? "index-grid" : "index-list";
 
         if (state.filtered.length === 0) {
           el.container.className = "";
           el.container.innerHTML = `<div class="empty-box">
-            <h3>ไม่พบสกิลที่ตรงกับเงื่อนไข</h3>
+            <h3>ไม่พบสกิลที่ตรงกับคำค้นหา</h3>
             <p>ลองล้างคำค้นหาหรือสลับไปดูหมวด "ทั้งหมด"</p>
             <button class="btn-sm" id="btn-reset-filters" type="button">แสดงทั้งหมด</button>
           </div>`;
@@ -1500,7 +1878,7 @@
               state.pinnedOnly = false;
               state.subFilter = "all";
               el.searchInput.value = "";
-              document.querySelectorAll('[data-sub]').forEach((b) => b.classList.toggle("active", b.dataset.sub === "all"));
+              document.querySelectorAll("[data-sub]").forEach((b) => b.classList.toggle("active", b.dataset.sub === "all"));
               renderSidebar();
               renderList();
             });
@@ -1508,33 +1886,62 @@
           return;
         }
 
-        el.container.innerHTML = state.filtered
-          .map((s) => {
-            const pinned = state.pinned.has(s.id);
-            const summary = s.thaiSummary || s.description || "ไม่มีคำอธิบายย่อ";
-            const fileBadge = s.files && s.files.length > 0 ? `<span>📎 ${s.files.length} ไฟล์แนบ</span>` : "";
-            return `<article class="skill-row" data-skill="${escapeHtml(s.id)}" tabindex="0">
-              <div class="skill-row-main">
-                <div class="skill-row-head">
-                  <span class="skill-name">${escapeHtml(s.id)}</span>
-                  <span class="cmd-pill">/${escapeHtml(s.id)}</span>
-                  ${s.featured ? '<span class="featured-dot">สกิลหลัก</span>' : ""}
-                  <span class="cat-tag">${escapeHtml(getCatLabel(s.category))}</span>
+        if (state.viewMode === "grid") {
+          el.container.className = "cards-grid";
+          el.container.innerHTML = state.filtered
+            .map((s) => {
+              const pinned = state.pinned.has(s.id);
+              const titleTh = s.titleTh || s.id;
+              const whatTh = s.thaiSummary || s.description;
+              const whenHtml = s.whenTh ? `<div class="skill-when">${escapeHtml(s.whenTh)}</div>` : "";
+              return `<article class="skill-card" data-skill="${escapeHtml(s.id)}" tabindex="0">
+                ${renderPreview(s, "")}
+                <div class="card-body">
+                  <div class="card-head">
+                    <span class="cmd-pill">/${escapeHtml(s.id)}</span>
+                    ${s.featured ? '<span class="featured-dot">สกิลหลัก</span>' : ""}
+                    <span class="cat-tag">${escapeHtml(getCatLabel(s.category))}</span>
+                  </div>
+                  <h2 class="skill-th-title">${escapeHtml(titleTh)}</h2>
+                  <p class="skill-what">${escapeHtml(whatTh)}</p>
+                  ${whenHtml}
                 </div>
-                <p class="skill-summary">${escapeHtml(summary)}</p>
-                <div class="skill-meta-line">
-                  <span>${escapeHtml(s.source)}</span>
-                  <span>${s.lineCount} บรรทัด</span>
-                  ${fileBadge}
+                <div class="card-foot">
+                  <button class="btn-sm btn-copy-cmd" data-copy="${escapeHtml(s.samplePrompt)}" type="button">คัดลอกคำสั่ง</button>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="btn-sm" style="border-color:transparent;background:transparent;color:var(--accent-ink);">อ่านคู่มือ →</span>
+                    <button class="btn-sm btn-pin${pinned ? " pinned" : ""}" data-pin="${escapeHtml(s.id)}" title="ปักหมุด" type="button">${pinned ? "★" : "☆"}</button>
+                  </div>
                 </div>
-              </div>
-              <div class="skill-row-actions">
-                <button class="btn-sm btn-copy-cmd" data-copy="${escapeHtml(s.samplePrompt)}" type="button">คัดลอกคำสั่ง</button>
-                <button class="btn-sm btn-pin${pinned ? " pinned" : ""}" data-pin="${escapeHtml(s.id)}" title="ปักหมุด" type="button">${pinned ? "★" : "☆"}</button>
-              </div>
-            </article>`;
-          })
-          .join("");
+              </article>`;
+            })
+            .join("");
+        } else {
+          el.container.className = "index-list";
+          el.container.innerHTML = state.filtered
+            .map((s) => {
+              const pinned = state.pinned.has(s.id);
+              const titleTh = s.titleTh || s.id;
+              const whatTh = s.thaiSummary || s.description;
+              return `<article class="skill-row" data-skill="${escapeHtml(s.id)}" tabindex="0">
+                ${renderPreview(s, "pv-thumb")}
+                <div class="skill-row-main">
+                  <div class="card-head">
+                    <span class="cmd-pill">/${escapeHtml(s.id)}</span>
+                    ${s.featured ? '<span class="featured-dot">สกิลหลัก</span>' : ""}
+                    <span class="cat-tag">${escapeHtml(getCatLabel(s.category))}</span>
+                  </div>
+                  <h2 class="skill-th-title">${escapeHtml(titleTh)}</h2>
+                  <p class="skill-what" style="-webkit-line-clamp:2;">${escapeHtml(whatTh)}</p>
+                </div>
+                <div class="skill-row-actions">
+                  <button class="btn-sm btn-copy-cmd" data-copy="${escapeHtml(s.samplePrompt)}" type="button">คัดลอกคำสั่ง</button>
+                  <button class="btn-sm btn-pin${pinned ? " pinned" : ""}" data-pin="${escapeHtml(s.id)}" title="ปักหมุด" type="button">${pinned ? "★" : "☆"}</button>
+                </div>
+              </article>`;
+            })
+            .join("");
+        }
       }
 
       async function openManual(skillId) {
@@ -1543,13 +1950,17 @@
         state.activeSkillId = skillId;
         history.replaceState(null, "", `#skill=${encodeURIComponent(skillId)}`);
 
-        el.sheetTitle.textContent = s.id;
+        el.sheetTitle.textContent = s.titleTh || s.id;
         el.sheetBadges.innerHTML = `
           <span class="cmd-pill">/${escapeHtml(s.id)}</span>
           <span class="cat-tag">${escapeHtml(getCatLabel(s.category))}</span>
           <span class="cat-tag">${escapeHtml(s.source)}</span>
           <span class="cat-tag">อัปเดต ${escapeHtml(s.updatedAt)}</span>
         `;
+
+        el.sheetPreviewMount.innerHTML = renderPreview(s, "pv-hero");
+        el.sheetWhat.textContent = s.thaiSummary || s.description || "—";
+        el.sheetWhen.textContent = s.whenTh || "เรียกใช้งานเมื่อมีโจทย์ตรงกับสกิลนี้";
 
         const pinned = state.pinned.has(s.id);
         el.sheetPin.textContent = pinned ? "★" : "☆";
@@ -1569,7 +1980,6 @@
           .map((f) => `<span class="subfile-chip">${escapeHtml(f)}</span>`)
           .join("");
 
-        // Table of contents
         const tocItems = (s.headings || []).filter((h) => h.level <= 2);
         if (tocItems.length >= 3) {
           el.sheetToc.style.display = "block";
@@ -1584,7 +1994,6 @@
         el.backdrop.classList.add("open");
         el.sheetBody.scrollTop = 0;
 
-        // Fetch markdown (cached)
         let md = state.manualCache.get(skillId);
         if (md === undefined) {
           try {
@@ -1599,8 +2008,7 @@
         }
 
         if (state.activeSkillId !== skillId) return;
-        const intro = s.thaiSummary ? `<blockquote><p><strong>สรุปภาษาไทย:</strong> ${escapeHtml(s.thaiSummary)}</p></blockquote>` : "";
-        el.sheetMd.innerHTML = intro + renderMarkdown(md);
+        el.sheetMd.innerHTML = renderMarkdown(md);
       }
 
       function closeManual() {
@@ -1673,14 +2081,14 @@
           togglePin(pinBtn.dataset.pin);
           return;
         }
-        const row = e.target.closest(".skill-row[data-skill]");
-        if (row) openManual(row.dataset.skill);
+        const card = e.target.closest("[data-skill]");
+        if (card) openManual(card.dataset.skill);
       });
 
       el.container.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
-          const row = e.target.closest(".skill-row[data-skill]");
-          if (row) openManual(row.dataset.skill);
+          const card = e.target.closest("[data-skill]");
+          if (card) openManual(card.dataset.skill);
         }
       });
 
@@ -1722,12 +2130,8 @@
         if (code) copyText(code.textContent, btn, "คัดลอกแล้ว");
       });
 
-      // Global keyboard shortcuts
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && state.activeSkillId) {
-          closeManual();
-          return;
-        }
+        if (e.key === "Escape" && state.activeSkillId) { closeManual(); return; }
         if (state.activeSkillId) {
           if (e.key === "ArrowLeft") stepManual(-1);
           if (e.key === "ArrowRight") stepManual(1);
@@ -1740,7 +2144,6 @@
         }
       });
 
-      // Boot
       async function init() {
         try {
           const res = await fetch("skills-index.json");
@@ -1749,16 +2152,13 @@
           state.data = data;
           state.categories = data.categories || [];
           state.skills = data.skills || [];
-          el.railSub.textContent = `${data.totalCount} สกิลพร้อมใช้งาน`;
+          el.railSub.textContent = `${data.totalCount} สกิล • ภาษาไทย + พรีวิวครบ`;
           el.buildDate.textContent = `อัปเดตล่าสุด: ${data.generatedAt}`;
           renderSidebar();
           renderList();
 
-          // Open from URL hash if present
           const hashMatch = location.hash.match(/^#skill=(.+)$/);
-          if (hashMatch) {
-            openManual(decodeURIComponent(hashMatch[1]));
-          }
+          if (hashMatch) openManual(decodeURIComponent(hashMatch[1]));
         } catch (err) {
           el.container.innerHTML = `<div class="empty-box">
             <h3>โหลดรายการสกิลไม่สำเร็จ</h3>

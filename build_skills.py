@@ -7,6 +7,8 @@ import re
 import shutil
 from datetime import datetime
 
+from thai_catalog import THAI_CATALOG
+
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Ordered by priority: earlier roots win when the same skill name exists in multiple places
@@ -312,8 +314,17 @@ def build():
             desc = meta.get("description") or ""
             cat = classify_skill(entry, src_id, desc)
             fmeta = FEATURED_META.get(entry, {})
-            thai_summary = fmeta.get("thai", "")
-            sample_prompt = fmeta.get("prompt") or f"ใช้สกิล {entry} ช่วยทำ..."
+            tcat = THAI_CATALOG.get(entry)
+            if tcat:
+                title_th, what_th, when_th, sample_prompt, preview_type, accent, preview_caption = tcat
+            else:
+                title_th = name
+                what_th = fmeta.get("thai", "") or desc
+                when_th = ""
+                sample_prompt = fmeta.get("prompt") or f"ใช้สกิล {entry} ช่วยทำ..."
+                preview_type = "workflow"
+                accent = "#2563eb"
+                preview_caption = entry
             triggers = extract_triggers(entry, desc)
             headings = extract_headings(body)
             subfiles = list_subfiles(skill_dir)
@@ -322,14 +333,19 @@ def build():
             seen[entry] = {
                 "id": entry,
                 "name": name,
+                "titleTh": title_th,
                 "category": cat,
                 "source": src_label,
                 "sourceId": src_id,
                 "featured": entry in FEATURED_META or src_id == "personal",
-                "thaiSummary": thai_summary,
+                "thaiSummary": what_th,
+                "whenTh": when_th,
                 "description": desc,
                 "triggers": triggers,
                 "samplePrompt": sample_prompt,
+                "previewType": preview_type,
+                "accent": accent,
+                "previewCaption": preview_caption,
                 "headings": headings,
                 "files": subfiles,
                 "path": os.path.realpath(skill_md),
@@ -385,7 +401,9 @@ def build():
     open(os.path.join(OUTPUT_DIR, ".nojekyll"), "a").close()
 
     size_kb = os.path.getsize(out_path) / 1024
+    missing_th = [s["id"] for s in index_skills if s["id"] not in THAI_CATALOG]
     print(f"Generated {out_path} ({size_kb:.1f} KB) + {len(index_skills)} manuals in manuals/.")
+    print(f"Thai catalog coverage: {len(index_skills) - len(missing_th)}/{len(index_skills)} (missing: {missing_th})")
     counts = {}
     for s in index_skills:
         counts[s["category"]] = counts.get(s["category"], 0) + 1
