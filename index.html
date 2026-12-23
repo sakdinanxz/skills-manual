@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังคู่มือ Skills ทั้งหมด — Skills Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'LINESeedTH';
+      src: url('fonts/LINESeedSansTH_A_Bd.otf') format('opentype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #eef1f6;
+      --surface-hover: #f0f4fb;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #5b6778;
+      --border: #dce2ec;
+      --border-strong: #c2ccd9;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #e8f0fe;
+      --accent-ink: #1d4ed8;
+      --star: #d97706;
+      --star-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --code-bg: #161b26;
+      --code-ink: #e5ecf6;
+      --inline-code-bg: #ebeff6;
+      --inline-code-ink: #1e3a8a;
+      --backdrop: rgba(15, 23, 42, 0.42);
+      --font-display: 'LINESeedTH', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Noto Sans Thai', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --rail-w: 276px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e121a;
+      --surface: #151b26;
+      --surface-subtle: #1c2433;
+      --surface-hover: #202a3d;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #8b9bb2;
+      --border: #263144;
+      --border-strong: #374761;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-ink: #93c5fd;
+      --star: #fbbf24;
+      --star-soft: rgba(251, 191, 36, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --code-bg: #0b0e14;
+      --code-ink: #e2e8f0;
+      --inline-code-bg: #222c3e;
+      --inline-code-ink: #93c5fd;
+      --backdrop: rgba(2, 6, 14, 0.68);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a { color: var(--accent-ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Shell Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Left Index Rail */
+    .rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px 16px;
+      gap: 16px;
+      z-index: 40;
+    }
+
+    .rail-brand {
+      padding: 2px 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .rail-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex: 0 0 auto;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .rail-search {
+      position: relative;
+    }
+
+    .rail-search input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 34px 9px 34px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .rail-search input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .rail-search .s-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .rail-search .s-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      pointer-events: none;
+    }
+
+    .rail-section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0 10px;
+      margin-bottom: 4px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-item-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      flex: 0 0 auto;
+    }
+
+    .nav-item.active .nav-count {
+      color: var(--accent-ink);
+    }
+
+    .rail-footer {
+      margin-top: auto;
+      padding: 12px 8px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .rail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rail-links a {
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .rail-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .cat-heading {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .result-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 0 4px;
+    }
+
+    /* Directory Content */
+    .content {
+      padding: 20px 28px 64px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    /* List Index View (Default) */
+    .index-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .skill-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .skill-row-main {
+      min-width: 0;
+    }
+
+    .skill-row-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .skill-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .cmd-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-ink);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .cat-tag {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .featured-dot {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--star);
+      background: var(--star-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .skill-summary {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-width: 78ch;
+    }
+
+    .skill-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .skill-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn-sm:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-sm.copied {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-pin {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .btn-pin.pinned {
+      background: var(--star-soft);
+      border-color: var(--star);
+      color: var(--star);
+    }
+
+    /* Compact Grid View */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+
+    .index-grid .skill-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .index-grid .skill-row:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .index-grid .skill-summary {
+      -webkit-line-clamp: 3;
+    }
+
+    .index-grid .skill-row-actions {
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Empty state */
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-box h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .empty-box button {
+      margin-top: 14px;
+    }
+
+    /* Slide-over Manual Reader Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      z-index: 80;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: min(860px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-head {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      flex: 0 0 auto;
+    }
+
+    .sheet-title-wrap {
+      min-width: 0;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .sheet-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .sheet-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 28px 56px;
+    }
+
+    .quickstart-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .qs-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .qs-prompt-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .qs-prompt {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary.copied {
+      background: var(--success);
+    }
+
+    .triggers-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .trigger-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .trigger-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .meta-details {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .meta-path {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      border-radius: 6px;
+      margin-top: 8px;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subfiles-list {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .subfile-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+      color: var(--ink-muted);
+    }
+
+    .toc-box {
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+    }
+
+    .toc-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .toc-links a {
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--ink-secondary);
+    }
+
+    .toc-links a:hover {
+      color: var(--accent-ink);
+      text-decoration: underline;
+    }
+
+    /* Markdown Reader Prose */
+    .md-prose {
+      max-width: 72ch;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .md-prose h1 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.3;
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .md-prose h1:first-child { margin-top: 0; }
+
+    .md-prose h2 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .md-prose h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      margin: 20px 0 8px;
+    }
+
+    .md-prose h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 16px 0 6px;
+    }
+
+    .md-prose p {
+      margin: 10px 0;
+    }
+
+    .md-prose ul, .md-prose ol {
+      margin: 10px 0 12px 22px;
+    }
+
+    .md-prose li {
+      margin: 5px 0;
+    }
+
+    .md-prose blockquote {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--ink);
+    }
+
+    .md-prose blockquote p {
+      margin: 4px 0;
+    }
+
+    .md-prose code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-ink);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 14px 0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .code-copy {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .code-copy:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .md-prose pre {
+      padding: 13px 15px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--code-ink);
+      margin: 0;
+    }
+
+    .md-prose pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .md-prose hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    .md-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .md-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .md-prose th, .md-prose td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .md-prose th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+    }
+
+    .md-prose tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Mobile Rail Overlay */
+    .rail-overlay {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .rail {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: min(300px, 86vw);
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        z-index: 70;
+      }
+
+      .rail.open {
+        transform: translateX(0);
+      }
+
+      .rail-overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: var(--backdrop);
+        z-index: 65;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .content {
+        padding: 14px 16px 48px;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .skill-row-actions {
+        justify-content: flex-start;
+      }
+
+      .sheet-head {
+        padding: 14px 16px;
+      }
+
+      .sheet-body {
+        padding: 16px 16px 44px;
+      }
+
+      .qs-prompt-row {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="rail-overlay" id="rail-overlay"></div>
+
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="หมวดหมู่สกิล">
+      <div class="rail-brand">
+        <div>
+          <div class="rail-title">คลังคู่มือ Skills</div>
+          <div class="rail-sub" id="rail-sub">กำลังโหลดรายการ...</div>
+        </div>
+        <button class="icon-btn" id="btn-theme" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">🌙</button>
+      </div>
+
+      <div class="rail-search">
+        <span class="s-icon">🔍</span>
+        <input id="search-input" type="search" placeholder="ค้นหาชื่อสกิล คำสั่ง หรือเนื้อหา..." autocomplete="off" />
+        <span class="s-kbd">/</span>
+      </div>
+
+      <div>
+        <div class="rail-section-label">หมวดหมู่</div>
+        <nav class="nav-list" id="cat-nav"></nav>
+      </div>
+
+      <div>
+        <div class="rail-section-label">ตัวกรองด่วน</div>
+        <div class="nav-list">
+          <button class="nav-item" id="nav-pinned" type="button">
+            <span class="nav-item-left"><span>📌</span><span class="nav-item-label">ที่ปักหมุดไว้</span></span>
+            <span class="nav-count" id="pinned-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <div id="build-date">อัปเดตล่าสุด: —</div>
+        <div class="rail-links">
+          <a href="https://sakdinanxz.github.io/motion-picker/" target="_blank" rel="noopener">Motion Picker</a>
+          <a href="https://sakdinanxz.github.io/video-style-catalog/" target="_blank" rel="noopener">Video Catalog</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="btn-menu" aria-label="เปิดเมนูหมวดหมู่">☰</button>
+          <div>
+            <h1 class="cat-heading" id="active-title">ทั้งหมด</h1>
+            <p class="cat-desc" id="active-desc">รวมทุกสกิลที่ติดตั้งไว้บนเครื่องนี้</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <span class="result-meta" id="result-meta"></span>
+          <div class="seg-group" role="group" aria-label="ตัวกรองย่อย">
+            <button class="seg-btn active" data-sub="all" type="button">ทั้งหมด</button>
+            <button class="seg-btn" data-sub="featured" type="button">สกิลหลัก</button>
+            <button class="seg-btn" data-sub="files" type="button">มีไฟล์แนบ</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="รูปแบบการแสดงผล">
+            <button class="seg-btn active" data-view="list" type="button">รายการ</button>
+            <button class="seg-btn" data-view="grid" type="button">การ์ด</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="skill-container" class="index-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Full Manual Reader -->
+  <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title-wrap">
+          <h2 class="sheet-title" id="sheet-title"></h2>
+          <div class="sheet-badges" id="sheet-badges"></div>
+        </div>
+        <div class="sheet-head-actions">
+          <button class="btn-sm btn-pin" id="sheet-pin" title="ปักหมุดสกิลนี้" type="button">☆</button>
+          <button class="btn-sm" id="sheet-copy-md" title="คัดลอกเนื้อหา SKILL.md ทั้งไฟล์" type="button">คัดลอก .md</button>
+          <button class="icon-btn" id="sheet-prev" title="สกิลก่อนหน้า (←)" type="button">←</button>
+          <button class="icon-btn" id="sheet-next" title="สกิลถัดไป (→)" type="button">→</button>
+          <button class="icon-btn" id="sheet-close" title="ปิด (Esc)" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="sheet-body">
+        <div class="quickstart-box">
+          <div class="qs-label">คำสั่งเรียกใช้งานด่วน (คลิกเพื่อคัดลอกไปวางในแชท)</div>
+          <div class="qs-prompt-row">
+            <div class="qs-prompt" id="sheet-prompt"></div>
+            <button class="btn-primary" id="sheet-copy-prompt" type="button">คัดลอกคำสั่ง</button>
+          </div>
+          <div class="triggers-wrap" id="sheet-triggers"></div>
+        </div>
+
+        <details class="meta-details" id="sheet-meta-details">
+          <summary id="sheet-meta-summary">ตำแหน่งไฟล์และไฟล์แนบในสกิล</summary>
+          <div class="meta-path">
+            <span id="sheet-path"></span>
+            <button class="btn-sm" id="sheet-copy-path" type="button">คัดลอกพาธ</button>
+          </div>
+          <div class="subfiles-list" id="sheet-subfiles"></div>
+        </details>
+
+        <div class="toc-box" id="sheet-toc" style="display:none;">
+          <div class="toc-title">สารบัญคู่มือ</div>
+          <div class="toc-links" id="sheet-toc-links"></div>
+        </div>
+
+        <article class="md-prose" id="sheet-md"></article>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        data: null,
+        categories: [],
+        skills: [],
+        filtered: [],
+        activeCat: "all",
+        pinnedOnly: false,
+        subFilter: "all",
+        viewMode: localStorage.getItem("skills-view") || "list",
+        search: "",
+        pinned: new Set(JSON.parse(localStorage.getItem("skills-pinned") || "[]")),
+        manualCache: new Map(),
+        activeSkillId: null,
+      };
+
+      const el = {
+        rail: document.getElementById("rail"),
+        railOverlay: document.getElementById("rail-overlay"),
+        railSub: document.getElementById("rail-sub"),
+        buildDate: document.getElementById("build-date"),
+        catNav: document.getElementById("cat-nav"),
+        navPinned: document.getElementById("nav-pinned"),
+        pinnedCount: document.getElementById("pinned-count"),
+        searchInput: document.getElementById("search-input"),
+        activeTitle: document.getElementById("active-title"),
+        activeDesc: document.getElementById("active-desc"),
+        resultMeta: document.getElementById("result-meta"),
+        container: document.getElementById("skill-container"),
+        btnTheme: document.getElementById("btn-theme"),
+        btnMenu: document.getElementById("btn-menu"),
+        backdrop: document.getElementById("sheet-backdrop"),
+        sheetBody: document.getElementById("sheet-body"),
+        sheetTitle: document.getElementById("sheet-title"),
+        sheetBadges: document.getElementById("sheet-badges"),
+        sheetPin: document.getElementById("sheet-pin"),
+        sheetCopyMd: document.getElementById("sheet-copy-md"),
+        sheetPrev: document.getElementById("sheet-prev"),
+        sheetNext: document.getElementById("sheet-next"),
+        sheetClose: document.getElementById("sheet-close"),
+        sheetPrompt: document.getElementById("sheet-prompt"),
+        sheetCopyPrompt: document.getElementById("sheet-copy-prompt"),
+        sheetTriggers: document.getElementById("sheet-triggers"),
+        sheetMetaSummary: document.getElementById("sheet-meta-summary"),
+        sheetPath: document.getElementById("sheet-path"),
+        sheetCopyPath: document.getElementById("sheet-copy-path"),
+        sheetSubfiles: document.getElementById("sheet-subfiles"),
+        sheetToc: document.getElementById("sheet-toc"),
+        sheetTocLinks: document.getElementById("sheet-toc-links"),
+        sheetMd: document.getElementById("sheet-md"),
+      };
+
+      // Theme init
+      const savedTheme = localStorage.getItem("skills-theme") || "light";
+      document.documentElement.dataset.theme = savedTheme;
+      el.btnTheme.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+      el.btnTheme.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("skills-theme", next);
+        el.btnTheme.textContent = next === "dark" ? "☀️" : "🌙";
+      });
+
+      // Mobile drawer
+      const toggleRail = (open) => {
+        el.rail.classList.toggle("open", open);
+        el.railOverlay.classList.toggle("open", open);
+      };
+      el.btnMenu.addEventListener("click", () => toggleRail(true));
+      el.railOverlay.addEventListener("click", () => toggleRail(false));
+
+      // Clipboard helper
+      async function copyText(text, btn, doneLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = doneLabel || "คัดลอกแล้ว";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 1500);
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function slugify(text) {
+        return text
+          .replace(/[`*_~]/g, "")
+          .trim()
+          .toLowerCase()
+          .replace(/[^\w\u0E00-\u0E7F-]+/g, "-")
+          .replace(/^-+|-+$/g, "") || "section";
+      }
+
+      function renderInline(str) {
+        let out = escapeHtml(str);
+        // Inline code first (protect content inside backticks)
+        const codeTokens = [];
+        out = out.replace(/`([^`\n]+)`/g, (_, code) => {
+          const idx = codeTokens.length;
+          codeTokens.push(`<code>${code}</code>`);
+          return `\x00CODE${idx}\x00`;
+        });
+        // Links [label](url)
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        // Bold & italic
+        out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+        // Restore inline code
+        out = out.replace(/\x00CODE(\d+)\x00/g, (_, idx) => codeTokens[Number(idx)]);
+        return out;
+      }
+
+      function renderMarkdown(md) {
+        const lines = md.replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+
+          // Blank line
+          if (!line.trim()) {
+            i++;
+            continue;
+          }
+
+          // Fenced code block
+          const fence = line.match(/^(`{3,})(.*)$/);
+          if (fence) {
+            const marker = fence[1];
+            const lang = fence[2].trim() || "text";
+            const codeLines = [];
+            i++;
+            while (i < lines.length && !lines[i].startsWith(marker)) {
+              codeLines.push(lines[i]);
+              i++;
+            }
+            if (i < lines.length) i++;
+            const rawCode = codeLines.join("\n");
+            html.push(
+              `<div class="code-wrap"><div class="code-head"><span>${escapeHtml(lang)}</span><button class="code-copy" type="button">คัดลอก</button></div><pre><code>${escapeHtml(rawCode)}</code></pre></div>`
+            );
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line.trim())) {
+            html.push("<hr />");
+            i++;
+            continue;
+          }
+
+          // Heading
+          const hm = line.match(/^(#{1,4})\s+(.+)$/);
+          if (hm) {
+            const lvl = hm[1].length;
+            const txt = hm[2].trim();
+            const id = slugify(txt);
+            html.push(`<h${lvl} id="${escapeHtml(id)}">${renderInline(txt)}</h${lvl}>`);
+            i++;
+            continue;
+          }
+
+          // Blockquote
+          if (line.trim().startsWith(">")) {
+            const qLines = [];
+            while (i < lines.length && lines[i].trim().startsWith(">")) {
+              qLines.push(lines[i].trim().replace(/^>\s?/, ""));
+              i++;
+            }
+            html.push(`<blockquote><p>${qLines.map(renderInline).join("<br />")}</p></blockquote>`);
+            continue;
+          }
+
+          // GFM Table
+          if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+            const splitRow = (r) =>
+              r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+            const headers = splitRow(line);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+              rows.push(splitRow(lines[i]));
+              i++;
+            }
+            const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join("")}</tr></thead>`;
+            const tbody = `<tbody>${rows
+              .map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join("")}</tr>`)
+              .join("")}</tbody>`;
+            html.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+            continue;
+          }
+
+          // Unordered list
+          if (/^\s*[-*+]\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+              let itemTxt = lines[i].replace(/^\s*[-*+]\s+/, "");
+              itemTxt = itemTxt.replace(/^\[x\]\s+/i, "☑ ").replace(/^\[\s\]\s+/, "☐ ");
+              items.push(`<li>${renderInline(itemTxt)}</li>`);
+              i++;
+            }
+            html.push(`<ul>${items.join("")}</ul>`);
+            continue;
+          }
+
+          // Ordered list
+          if (/^\s*\d+\.\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+              const itemTxt = lines[i].replace(/^\s*\d+\.\s+/, "");
+              items.push(`<li>${renderInline(itemTxt)}</li>`);
+              i++;
+            }
+            html.push(`<ol>${items.join("")}</ol>`);
+            continue;
+          }
+
+          // Paragraph
+          const pLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !lines[i].match(/^(`{3,}|#{1,4}\s|>\s?|\s*[-*+]\s+|\s*\d+\.\s+)/)
+          ) {
+            pLines.push(lines[i]);
+            i++;
+          }
+          html.push(`<p>${pLines.map(renderInline).join("<br />")}</p>`);
+        }
+
+        return html.join("\n");
+      }
+
+      function savePinned() {
+        localStorage.setItem("skills-pinned", JSON.stringify([...state.pinned]));
+        el.pinnedCount.textContent = String(state.pinned.size);
+      }
+
+      function togglePin(id) {
+        if (state.pinned.has(id)) state.pinned.delete(id);
+        else state.pinned.add(id);
+        savePinned();
+        renderList();
+        if (state.activeSkillId === id) {
+          const isPinned = state.pinned.has(id);
+          el.sheetPin.textContent = isPinned ? "★" : "☆";
+          el.sheetPin.classList.toggle("pinned", isPinned);
+        }
+      }
+
+      function getCatLabel(catId) {
+        const c = state.categories.find((x) => x.id === catId);
+        return c ? `${c.icon} ${c.label}` : catId;
+      }
+
+      function renderSidebar() {
+        const counts = { all: state.skills.length };
+        for (const s of state.skills) {
+          counts[s.category] = (counts[s.category] || 0) + 1;
+        }
+        el.catNav.innerHTML = state.categories
+          .map((c) => {
+            const active = !state.pinnedOnly && state.activeCat === c.id;
+            return `<button class="nav-item${active ? " active" : ""}" data-cat="${escapeHtml(c.id)}" type="button">
+              <span class="nav-item-left"><span>${c.icon}</span><span class="nav-item-label">${escapeHtml(c.label)}</span></span>
+              <span class="nav-count">${counts[c.id] || 0}</span>
+            </button>`;
+          })
+          .join("");
+        el.navPinned.classList.toggle("active", state.pinnedOnly);
+        el.pinnedCount.textContent = String(state.pinned.size);
+      }
+
+      function computeFiltered() {
+        const q = state.search.trim().toLowerCase();
+        state.filtered = state.skills.filter((s) => {
+          if (state.pinnedOnly && !state.pinned.has(s.id)) return false;
+          if (!state.pinnedOnly && state.activeCat !== "all" && s.category !== state.activeCat) return false;
+          if (state.subFilter === "featured" && !s.featured) return false;
+          if (state.subFilter === "files" && (!s.files || s.files.length === 0)) return false;
+          if (!q) return true;
+          const hay = [
+            s.id,
+            s.name,
+            s.thaiSummary,
+            s.description,
+            s.source,
+            ...(s.triggers || []),
+            ...(s.headings || []).map((h) => h.text),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderList() {
+        computeFiltered();
+
+        // Update header text
+        if (state.pinnedOnly) {
+          el.activeTitle.textContent = "ที่ปักหมุดไว้";
+          el.activeDesc.textContent = "สกิลที่คุณกดดาวเก็บไว้เรียกใช้งานบ่อย";
+        } else {
+          const catObj = state.categories.find((c) => c.id === state.activeCat) || state.categories[0];
+          el.activeTitle.textContent = catObj ? `${catObj.icon} ${catObj.label}` : "ทั้งหมด";
+          el.activeDesc.textContent = catObj ? catObj.desc : "";
+        }
+
+        el.resultMeta.textContent = `แสดง ${state.filtered.length} จาก ${state.skills.length} สกิล`;
+        el.container.className = state.viewMode === "grid" ? "index-grid" : "index-list";
+
+        if (state.filtered.length === 0) {
+          el.container.className = "";
+          el.container.innerHTML = `<div class="empty-box">
+            <h3>ไม่พบสกิลที่ตรงกับเงื่อนไข</h3>
+            <p>ลองล้างคำค้นหาหรือสลับไปดูหมวด "ทั้งหมด"</p>
+            <button class="btn-sm" id="btn-reset-filters" type="button">แสดงทั้งหมด</button>
+          </div>`;
+          const resetBtn = document.getElementById("btn-reset-filters");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.search = "";
+              state.activeCat = "all";
+              state.pinnedOnly = false;
+              state.subFilter = "all";
+              el.searchInput.value = "";
+              document.querySelectorAll('[data-sub]').forEach((b) => b.classList.toggle("active", b.dataset.sub === "all"));
+              renderSidebar();
+              renderList();
+            });
+          }
+          return;
+        }
+
+        el.container.innerHTML = state.filtered
+          .map((s) => {
+            const pinned = state.pinned.has(s.id);
+            const summary = s.thaiSummary || s.description || "ไม่มีคำอธิบายย่อ";
+            const fileBadge = s.files && s.files.length > 0 ? `<span>📎 ${s.files.length} ไฟล์แนบ</span>` : "";
+            return `<article class="skill-row" data-skill="${escapeHtml(s.id)}" tabindex="0">
+              <div class="skill-row-main">
+                <div class="skill-row-head">
+                  <span class="skill-name">${escapeHtml(s.id)}</span>
+                  <span class="cmd-pill">/${escapeHtml(s.id)}</span>
+                  ${s.featured ? '<span class="featured-dot">สกิลหลัก</span>' : ""}
+                  <span class="cat-tag">${escapeHtml(getCatLabel(s.category))}</span>
+                </div>
+                <p class="skill-summary">${escapeHtml(summary)}</p>
+                <div class="skill-meta-line">
+                  <span>${escapeHtml(s.source)}</span>
+                  <span>${s.lineCount} บรรทัด</span>
+                  ${fileBadge}
+                </div>
+              </div>
+              <div class="skill-row-actions">
+                <button class="btn-sm btn-copy-cmd" data-copy="${escapeHtml(s.samplePrompt)}" type="button">คัดลอกคำสั่ง</button>
+                <button class="btn-sm btn-pin${pinned ? " pinned" : ""}" data-pin="${escapeHtml(s.id)}" title="ปักหมุด" type="button">${pinned ? "★" : "☆"}</button>
+              </div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      async function openManual(skillId) {
+        const s = state.skills.find((x) => x.id === skillId);
+        if (!s) return;
+        state.activeSkillId = skillId;
+        history.replaceState(null, "", `#skill=${encodeURIComponent(skillId)}`);
+
+        el.sheetTitle.textContent = s.id;
+        el.sheetBadges.innerHTML = `
+          <span class="cmd-pill">/${escapeHtml(s.id)}</span>
+          <span class="cat-tag">${escapeHtml(getCatLabel(s.category))}</span>
+          <span class="cat-tag">${escapeHtml(s.source)}</span>
+          <span class="cat-tag">อัปเดต ${escapeHtml(s.updatedAt)}</span>
+        `;
+
+        const pinned = state.pinned.has(s.id);
+        el.sheetPin.textContent = pinned ? "★" : "☆";
+        el.sheetPin.classList.toggle("pinned", pinned);
+
+        el.sheetPrompt.textContent = s.samplePrompt;
+        el.sheetTriggers.innerHTML = (s.triggers || [])
+          .map((t) => `<button class="trigger-pill" data-trig="${escapeHtml(t)}" type="button" title="คลิกเพื่อคัดลอก">${escapeHtml(t)}</button>`)
+          .join("");
+
+        el.sheetPath.textContent = s.path;
+        el.sheetMetaSummary.textContent =
+          s.files && s.files.length > 0
+            ? `ตำแหน่งไฟล์ต้นฉบับ และไฟล์แนบ (${s.files.length} ไฟล์)`
+            : "ตำแหน่งไฟล์ต้นฉบับ (SKILL.md)";
+        el.sheetSubfiles.innerHTML = (s.files || [])
+          .map((f) => `<span class="subfile-chip">${escapeHtml(f)}</span>`)
+          .join("");
+
+        // Table of contents
+        const tocItems = (s.headings || []).filter((h) => h.level <= 2);
+        if (tocItems.length >= 3) {
+          el.sheetToc.style.display = "block";
+          el.sheetTocLinks.innerHTML = tocItems
+            .map((h) => `<a href="#${escapeHtml(h.id)}" data-jump="${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`)
+            .join("");
+        } else {
+          el.sheetToc.style.display = "none";
+        }
+
+        el.sheetMd.innerHTML = `<p style="color:var(--ink-muted);">กำลังโหลดคู่มือฉบับเต็ม...</p>`;
+        el.backdrop.classList.add("open");
+        el.sheetBody.scrollTop = 0;
+
+        // Fetch markdown (cached)
+        let md = state.manualCache.get(skillId);
+        if (md === undefined) {
+          try {
+            const res = await fetch(`manuals/${encodeURIComponent(skillId)}.md`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            md = await res.text();
+            state.manualCache.set(skillId, md);
+          } catch (err) {
+            el.sheetMd.innerHTML = `<p style="color:#b91c1c;">โหลดไฟล์คู่มือไม่สำเร็จ (${escapeHtml(err.message)})</p>`;
+            return;
+          }
+        }
+
+        if (state.activeSkillId !== skillId) return;
+        const intro = s.thaiSummary ? `<blockquote><p><strong>สรุปภาษาไทย:</strong> ${escapeHtml(s.thaiSummary)}</p></blockquote>` : "";
+        el.sheetMd.innerHTML = intro + renderMarkdown(md);
+      }
+
+      function closeManual() {
+        state.activeSkillId = null;
+        el.backdrop.classList.remove("open");
+        if (location.hash.startsWith("#skill=")) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      }
+
+      function stepManual(delta) {
+        if (!state.activeSkillId || state.filtered.length === 0) return;
+        const idx = state.filtered.findIndex((x) => x.id === state.activeSkillId);
+        if (idx === -1) return;
+        const nextIdx = (idx + delta + state.filtered.length) % state.filtered.length;
+        openManual(state.filtered[nextIdx].id);
+      }
+
+      // Event bindings
+      el.catNav.addEventListener("click", (e) => {
+        const btn = e.target.closest(".nav-item[data-cat]");
+        if (!btn) return;
+        state.pinnedOnly = false;
+        state.activeCat = btn.dataset.cat;
+        renderSidebar();
+        renderList();
+        toggleRail(false);
+      });
+
+      el.navPinned.addEventListener("click", () => {
+        state.pinnedOnly = !state.pinnedOnly;
+        renderSidebar();
+        renderList();
+        toggleRail(false);
+      });
+
+      el.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderList();
+      });
+
+      document.querySelectorAll("[data-sub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.subFilter = btn.dataset.sub;
+          document.querySelectorAll("[data-sub]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderList();
+        });
+      });
+
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === state.viewMode);
+        btn.addEventListener("click", () => {
+          state.viewMode = btn.dataset.view;
+          localStorage.setItem("skills-view", state.viewMode);
+          document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderList();
+        });
+      });
+
+      el.container.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest(".btn-copy-cmd");
+        if (copyBtn) {
+          e.stopPropagation();
+          copyText(copyBtn.dataset.copy, copyBtn, "คัดลอกแล้ว");
+          return;
+        }
+        const pinBtn = e.target.closest(".btn-pin");
+        if (pinBtn) {
+          e.stopPropagation();
+          togglePin(pinBtn.dataset.pin);
+          return;
+        }
+        const row = e.target.closest(".skill-row[data-skill]");
+        if (row) openManual(row.dataset.skill);
+      });
+
+      el.container.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const row = e.target.closest(".skill-row[data-skill]");
+          if (row) openManual(row.dataset.skill);
+        }
+      });
+
+      // Sheet interactions
+      el.sheetClose.addEventListener("click", closeManual);
+      el.backdrop.addEventListener("click", (e) => {
+        if (e.target === el.backdrop) closeManual();
+      });
+      el.sheetPrev.addEventListener("click", () => stepManual(-1));
+      el.sheetNext.addEventListener("click", () => stepManual(1));
+      el.sheetPin.addEventListener("click", () => {
+        if (state.activeSkillId) togglePin(state.activeSkillId);
+      });
+      el.sheetCopyPrompt.addEventListener("click", () => {
+        copyText(el.sheetPrompt.textContent, el.sheetCopyPrompt, "คัดลอกแล้ว");
+      });
+      el.sheetCopyPath.addEventListener("click", () => {
+        copyText(el.sheetPath.textContent, el.sheetCopyPath, "คัดลอกแล้ว");
+      });
+      el.sheetCopyMd.addEventListener("click", () => {
+        const md = state.manualCache.get(state.activeSkillId);
+        if (md !== undefined) copyText(md, el.sheetCopyMd, "คัดลอกแล้ว");
+      });
+      el.sheetTriggers.addEventListener("click", (e) => {
+        const pill = e.target.closest(".trigger-pill");
+        if (pill) copyText(pill.dataset.trig, pill, "คัดลอกแล้ว");
+      });
+      el.sheetTocLinks.addEventListener("click", (e) => {
+        const a = e.target.closest("a[data-jump]");
+        if (!a) return;
+        e.preventDefault();
+        const target = el.sheetMd.querySelector(`#${CSS.escape(a.dataset.jump)}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      el.sheetMd.addEventListener("click", (e) => {
+        const btn = e.target.closest(".code-copy");
+        if (!btn) return;
+        const code = btn.closest(".code-wrap").querySelector("pre code");
+        if (code) copyText(code.textContent, btn, "คัดลอกแล้ว");
+      });
+
+      // Global keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && state.activeSkillId) {
+          closeManual();
+          return;
+        }
+        if (state.activeSkillId) {
+          if (e.key === "ArrowLeft") stepManual(-1);
+          if (e.key === "ArrowRight") stepManual(1);
+          return;
+        }
+        if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) && document.activeElement !== el.searchInput) {
+          e.preventDefault();
+          el.searchInput.focus();
+          el.searchInput.select();
+        }
+      });
+
+      // Boot
+      async function init() {
+        try {
+          const res = await fetch("skills-index.json");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          state.data = data;
+          state.categories = data.categories || [];
+          state.skills = data.skills || [];
+          el.railSub.textContent = `${data.totalCount} สกิลพร้อมใช้งาน`;
+          el.buildDate.textContent = `อัปเดตล่าสุด: ${data.generatedAt}`;
+          renderSidebar();
+          renderList();
+
+          // Open from URL hash if present
+          const hashMatch = location.hash.match(/^#skill=(.+)$/);
+          if (hashMatch) {
+            openManual(decodeURIComponent(hashMatch[1]));
+          }
+        } catch (err) {
+          el.container.innerHTML = `<div class="empty-box">
+            <h3>โหลดรายการสกิลไม่สำเร็จ</h3>
+            <p>${escapeHtml(err.message)} — ตรวจสอบว่าเปิดผ่าน HTTP server (เช่น <code>http://localhost:4173/</code>)</p>
+          </div>`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
