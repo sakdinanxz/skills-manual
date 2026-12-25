@@ -950,6 +950,215 @@
     .md-prose th { background: var(--surface-subtle); font-weight: 600; }
     .md-prose tr:last-child td { border-bottom: none; }
 
+    /* Featured Protected Skill Download Banner */
+    .dl-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #f25c2a;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dl-banner-info { min-width: 0; flex: 1 1 360px; }
+    .dl-banner-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+    .dl-exp-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #c2410c;
+      background: #ffedd5;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    html[data-theme="dark"] .dl-exp-pill {
+      color: #fdba74;
+      background: rgba(242, 92, 42, 0.2);
+    }
+    .dl-lock-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .dl-banner-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .dl-banner-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .dl-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+    }
+    .btn-dl-accent {
+      background: #f25c2a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .btn-dl-accent:hover { background: #d94b1e; transform: translateY(-1px); }
+
+    .sheet-modeb-box {
+      display: none;
+      background: color-mix(in srgb, #f25c2a 7%, var(--bg));
+      border: 1px solid color-mix(in srgb, #f25c2a 35%, var(--border));
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sheet-modeb-box.show { display: flex; }
+    .sheet-modeb-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .sheet-modeb-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Password Modal */
+    .pw-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pw-backdrop.open { display: flex; }
+
+    .pw-dialog {
+      width: min(430px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pw-dialog.shake { animation: pwShake 0.34s ease; }
+    @keyframes pwShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .pw-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pw-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .pw-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .pw-file-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 7px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+    .pw-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-field input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 44px 11px 13px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      outline: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .pw-field input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .pw-field input.err { border-color: #dc2626; }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .pw-toggle:hover { background: var(--surface-subtle); color: var(--ink); }
+    .pw-status {
+      min-height: 20px;
+      font-size: 12.5px;
+      color: #dc2626;
+      font-weight: 500;
+    }
+    .pw-status.ok { color: var(--success); }
+    .pw-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     /* Mobile */
     .rail-overlay { display: none; }
     @media (max-width: 900px) {
@@ -1045,6 +1254,21 @@
       </header>
 
       <main class="content">
+        <section class="dl-banner" aria-label="ดาวน์โหลดไฟล์สกิล tiktok-workflow Mode B v2">
+          <div class="dl-banner-info">
+            <div class="dl-banner-tags">
+              <span class="dl-exp-pill">MODE B v2 · EXPERIMENTAL</span>
+              <span class="dl-lock-pill">🔒 ต้องใส่รหัสผ่านก่อนดาวน์โหลด</span>
+            </div>
+            <h2 class="dl-banner-title">tiktok-workflow Mode B v2 — ไฟล์สกิล .md (พร้อมนำไปใช้เครื่องอื่น)</h2>
+            <p class="dl-banner-desc">เวอร์ชันทดลองกำลังพัฒนา — ตัดเดดแอร์กระชับ + ลดนะครับพอดีๆ + ซูมเคิร์ฟแทร็กใบหน้า + Auto Retouch + ตรวจมุมคนดูจริง</p>
+          </div>
+          <div class="dl-banner-actions">
+            <button class="btn-dl-accent" id="btn-dl-mode-b-v2" type="button">🔒 ดาวน์โหลดสกิล .md</button>
+            <button class="btn-sm" id="btn-open-tiktok-wf" type="button">อ่านคู่มือ →</button>
+          </div>
+        </section>
+
         <div id="skill-container" class="cards-grid"></div>
       </main>
     </div>
@@ -1061,6 +1285,7 @@
         <div class="sheet-head-actions">
           <button class="btn-sm btn-pin" id="sheet-pin" title="ปักหมุดสกิลนี้" type="button">☆</button>
           <button class="btn-sm" id="sheet-copy-md" title="คัดลอกเนื้อหา SKILL.md ทั้งไฟล์" type="button">คัดลอก .md</button>
+          <button class="btn-sm" id="sheet-download-md" title="ดาวน์โหลดไฟล์ .md (ต้องใส่รหัสผ่าน)" type="button">🔒 โหลด .md</button>
           <button class="icon-btn" id="sheet-prev" title="สกิลก่อนหน้า (←)" type="button">←</button>
           <button class="icon-btn" id="sheet-next" title="สกิลถัดไป (→)" type="button">→</button>
           <button class="icon-btn" id="sheet-close" title="ปิด (Esc)" type="button">✕</button>
@@ -1069,6 +1294,14 @@
 
       <div class="sheet-body" id="sheet-body">
         <div id="sheet-preview-mount"></div>
+
+        <div class="sheet-modeb-box" id="sheet-modeb-box">
+          <div class="sheet-modeb-text">
+            <strong>ไฟล์แยกเฉพาะ Mode B v2 (พร้อมติดตั้งเครื่องอื่น)</strong>
+            <span>tiktok-workflow-mode-b-v2.md — ครบทั้ง 5 กฎ Mode B v2 + สเปก CapCut + วิธีติดตั้งบนเครื่องอื่น</span>
+          </div>
+          <button class="btn-dl-accent" id="sheet-dl-mode-b-v2" type="button">🔒 ดาวน์โหลด Mode B v2 (.md)</button>
+        </div>
 
         <div class="thai-explain-grid">
           <div class="thai-explain-box">
@@ -1107,6 +1340,29 @@
         <article class="md-prose" id="sheet-md"></article>
       </div>
     </div>
+  </div>
+
+  <!-- Password Gate Modal for Downloading .md Skills -->
+  <div class="pw-backdrop" id="pw-backdrop" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+    <form class="pw-dialog" id="pw-form" autocomplete="off">
+      <div class="pw-head">
+        <div>
+          <h3 class="pw-title" id="pw-title">🔒 กรุณาใส่รหัสผ่านก่อนดาวน์โหลด</h3>
+          <p class="pw-sub">กรอกรหัสผ่านที่ถูกต้องเพื่อปลดล็อกและดาวน์โหลดไฟล์สกิล .md</p>
+        </div>
+        <button class="icon-btn" id="pw-close" type="button" title="ปิด (Esc)" aria-label="ปิดหน้าต่างใส่รหัส">✕</button>
+      </div>
+      <div class="pw-file-chip" id="pw-file-label">📄 tiktok-workflow-mode-b-v2.md</div>
+      <div class="pw-field">
+        <input id="pw-input" type="password" inputmode="numeric" placeholder="ใส่รหัสผ่าน..." autocomplete="off" required />
+        <button class="pw-toggle" id="pw-toggle" type="button" title="แสดง/ซ่อนรหัสผ่าน" aria-label="แสดงหรือซ่อนรหัสผ่าน">👁</button>
+      </div>
+      <div class="pw-status" id="pw-status" role="alert" aria-live="polite"></div>
+      <div class="pw-actions">
+        <button class="btn-sm" id="pw-cancel" type="button">ยกเลิก</button>
+        <button class="btn-primary" id="pw-submit" type="submit">ยืนยันและดาวน์โหลด</button>
+      </div>
+    </form>
   </div>
 
   <script>
@@ -1150,6 +1406,20 @@
         sheetWhen: document.getElementById("sheet-when"),
         sheetPin: document.getElementById("sheet-pin"),
         sheetCopyMd: document.getElementById("sheet-copy-md"),
+        sheetDownloadMd: document.getElementById("sheet-download-md"),
+        sheetModebBox: document.getElementById("sheet-modeb-box"),
+        sheetDlModeBV2: document.getElementById("sheet-dl-mode-b-v2"),
+        btnDlModeBV2: document.getElementById("btn-dl-mode-b-v2"),
+        btnOpenTiktokWf: document.getElementById("btn-open-tiktok-wf"),
+        pwBackdrop: document.getElementById("pw-backdrop"),
+        pwForm: document.getElementById("pw-form"),
+        pwClose: document.getElementById("pw-close"),
+        pwCancel: document.getElementById("pw-cancel"),
+        pwInput: document.getElementById("pw-input"),
+        pwToggle: document.getElementById("pw-toggle"),
+        pwStatus: document.getElementById("pw-status"),
+        pwSubmit: document.getElementById("pw-submit"),
+        pwFileLabel: document.getElementById("pw-file-label"),
         sheetPrev: document.getElementById("sheet-prev"),
         sheetNext: document.getElementById("sheet-next"),
         sheetClose: document.getElementById("sheet-close"),
@@ -1959,6 +2229,7 @@
         `;
 
         el.sheetPreviewMount.innerHTML = renderPreview(s, "pv-hero");
+        el.sheetModebBox.classList.toggle("show", s.id === "tiktok-workflow");
         el.sheetWhat.textContent = s.thaiSummary || s.description || "—";
         el.sheetWhen.textContent = s.whenTh || "เรียกใช้งานเมื่อมีโจทย์ตรงกับสกิลนี้";
 
@@ -2130,7 +2401,238 @@
         if (code) copyText(code.textContent, btn, "คัดลอกแล้ว");
       });
 
+      /* ========================================================
+         PASSWORD-PROTECTED .MD SKILL DOWNLOAD (Web Crypto AES-GCM / PBKDF2)
+         ======================================================== */
+      const PW_VERIFIER = {
+        iterations: 120000,
+        salt: "Z3i1PUac9QkL8LVRavSg2w==",
+        hash: "YOT3YXYh0iOrohR7+lrjD8sGYcF9rtkwO4MxOb7yBUI=",
+      };
+      let pendingDownload = null;
+      let encPayloadCache = null;
+
+      function fromBase64(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function timingSafeEqual(a, b) {
+        if (a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+        return diff === 0;
+      }
+
+      async function verifyPassword(password) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error("เบราว์เซอร์ไม่รองรับ Web Crypto (กรุณาเปิดผ่าน HTTPS หรือ localhost)");
+        }
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(password),
+          "PBKDF2",
+          false,
+          ["deriveBits"]
+        );
+        const bits = await crypto.subtle.deriveBits(
+          {
+            name: "PBKDF2",
+            salt: fromBase64(PW_VERIFIER.salt),
+            iterations: PW_VERIFIER.iterations,
+            hash: "SHA-256",
+          },
+          keyMaterial,
+          256
+        );
+        return timingSafeEqual(new Uint8Array(bits), fromBase64(PW_VERIFIER.hash));
+      }
+
+      async function decryptModeBV2(password) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error("เบราว์เซอร์ไม่รองรับ Web Crypto (กรุณาเปิดผ่าน HTTPS หรือ localhost)");
+        }
+        if (!encPayloadCache) {
+          const res = await fetch("downloads/tiktok-workflow-mode-b-v2.enc.json");
+          if (!res.ok) throw new Error(`โหลดไฟล์เข้ารหัสไม่สำเร็จ (HTTP ${res.status})`);
+          encPayloadCache = await res.json();
+        }
+        const p = encPayloadCache;
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(password),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        const aesKey = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: fromBase64(p.salt),
+            iterations: p.iterations,
+            hash: "SHA-256",
+          },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: fromBase64(p.iv) },
+          aesKey,
+          fromBase64(p.data)
+        );
+        return {
+          filename: p.filename || "tiktok-workflow-mode-b-v2.md",
+          content: new TextDecoder().decode(plainBuf),
+        };
+      }
+
+      function triggerMdDownload(filename, content) {
+        const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function openPasswordModal(target) {
+        pendingDownload = target;
+        el.pwFileLabel.textContent = `📄 ${target.filename}`;
+        el.pwInput.value = "";
+        el.pwInput.type = "password";
+        el.pwInput.classList.remove("err");
+        el.pwToggle.textContent = "👁";
+        el.pwStatus.textContent = "";
+        el.pwStatus.classList.remove("ok");
+        el.pwSubmit.disabled = false;
+        el.pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+        el.pwBackdrop.classList.add("open");
+        setTimeout(() => el.pwInput.focus(), 30);
+      }
+
+      function closePasswordModal() {
+        pendingDownload = null;
+        el.pwBackdrop.classList.remove("open");
+      }
+
+      function shakePasswordDialog(msg) {
+        el.pwStatus.classList.remove("ok");
+        el.pwStatus.textContent = msg;
+        el.pwInput.classList.add("err");
+        el.pwForm.classList.remove("shake");
+        void el.pwForm.offsetWidth;
+        el.pwForm.classList.add("shake");
+        el.pwInput.focus();
+        el.pwInput.select();
+      }
+
+      el.btnDlModeBV2.addEventListener("click", () => {
+        openPasswordModal({ mode: "encrypted-mode-b-v2", filename: "tiktok-workflow-mode-b-v2.md" });
+      });
+
+      el.btnOpenTiktokWf.addEventListener("click", () => {
+        openManual("tiktok-workflow");
+      });
+
+      el.sheetDlModeBV2.addEventListener("click", () => {
+        openPasswordModal({ mode: "encrypted-mode-b-v2", filename: "tiktok-workflow-mode-b-v2.md" });
+      });
+
+      el.sheetDownloadMd.addEventListener("click", () => {
+        if (!state.activeSkillId) return;
+        openPasswordModal({
+          mode: "skill-manual",
+          skillId: state.activeSkillId,
+          filename: `${state.activeSkillId}.md`,
+        });
+      });
+
+      el.pwClose.addEventListener("click", closePasswordModal);
+      el.pwCancel.addEventListener("click", closePasswordModal);
+      el.pwBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.pwBackdrop) closePasswordModal();
+      });
+
+      el.pwToggle.addEventListener("click", () => {
+        const show = el.pwInput.type === "password";
+        el.pwInput.type = show ? "text" : "password";
+        el.pwToggle.textContent = show ? "🙈" : "👁";
+        el.pwInput.focus();
+      });
+
+      el.pwInput.addEventListener("input", () => {
+        el.pwInput.classList.remove("err");
+        if (!el.pwStatus.classList.contains("ok")) el.pwStatus.textContent = "";
+      });
+
+      el.pwForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!pendingDownload) return;
+        const pw = el.pwInput.value.trim();
+        if (!pw) {
+          shakePasswordDialog("กรุณากรอกรหัสผ่าน");
+          return;
+        }
+        el.pwSubmit.disabled = true;
+        el.pwSubmit.textContent = "กำลังตรวจสอบ...";
+        try {
+          if (pendingDownload.mode === "encrypted-mode-b-v2") {
+            let result;
+            try {
+              result = await decryptModeBV2(pw);
+            } catch (err) {
+              if (err && err.message && err.message.includes("HTTP")) throw err;
+              shakePasswordDialog("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+              el.pwSubmit.disabled = false;
+              el.pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+              return;
+            }
+            triggerMdDownload(result.filename, result.content);
+          } else {
+            const ok = await verifyPassword(pw);
+            if (!ok) {
+              shakePasswordDialog("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+              el.pwSubmit.disabled = false;
+              el.pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+              return;
+            }
+            const skillId = pendingDownload.skillId;
+            let md = state.manualCache.get(skillId);
+            if (md === undefined) {
+              const res = await fetch(`manuals/${encodeURIComponent(skillId)}.md`);
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              md = await res.text();
+              state.manualCache.set(skillId, md);
+            }
+            const s = state.skills.find((x) => x.id === skillId);
+            const safeDesc = String((s && s.description) || "").replace(/\s+/g, " ").replace(/"/g, '\\"');
+            const fullMd = s
+              ? `---\nname: ${s.name || s.id}\ndescription: "${safeDesc}"\n---\n\n${md}`
+              : md;
+            triggerMdDownload(pendingDownload.filename, fullMd);
+          }
+          el.pwStatus.classList.add("ok");
+          el.pwStatus.textContent = "✓ รหัสผ่านถูกต้อง — กำลังดาวน์โหลดไฟล์ .md";
+          setTimeout(() => closePasswordModal(), 700);
+        } catch (err) {
+          shakePasswordDialog(err.message || "เกิดข้อผิดพลาดในการดาวน์โหลด");
+          el.pwSubmit.disabled = false;
+          el.pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+        }
+      });
+
       document.addEventListener("keydown", (e) => {
+        if (el.pwBackdrop.classList.contains("open")) {
+          if (e.key === "Escape") closePasswordModal();
+          return;
+        }
         if (e.key === "Escape" && state.activeSkillId) { closeManual(); return; }
         if (state.activeSkillId) {
           if (e.key === "ArrowLeft") stepManual(-1);
