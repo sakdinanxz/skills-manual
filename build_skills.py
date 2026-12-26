@@ -28,6 +28,11 @@ SKILL_ROOTS = [
 
 # Core / flagship Thai summaries & custom quick-start prompts for Sakdinan's main workflows
 FEATURED_META = {
+    "minecraft-3d-viral-cover": {
+        "cat": "core",
+        "thai": "แม่แบบปกคลิป 3D Minecraft Shader 9:16 ระดับไวรัล High-CTR (เรนเดอร์ฉาก 3D สดไร้ HUD + Bokeh + พาดหัว JUNGLE SMP 3D สองสี + วงแดงเรืองแสง + ลูกศรโค้งขอบขาว + สติกเกอร์ไอเทมพิกเซลขอบขาว + ชื่อคลิป แคปชั่น และคอมเมนต์ปักหมุด)",
+        "prompt": "ใช้สกิล minecraft-3d-viral-cover ทำปก 3D แนวตั้ง 9:16 สไตล์ไวรัล High-CTR 3 แบบ พร้อมชื่อคลิป แคปชั่น และคอมเมนต์ปักหมุดให้คลิปนี้ครับ",
+    },
     "minecraft-shader-clone-16x9": {
         "cat": "core",
         "thai": "แม่แบบ Prompt ชุดเต็ม 8 ขั้นตอนสำหรับหัวหน้าทีม Motion Graphics / Shader — ทำคลิปแนวนอน 16:9 สไตล์ Minecraft Shader โดยโคลนท่าทาง Storytelling การเคลื่อนกล้อง จังหวะการตัด และ Transition ให้เหมือนคลิปต้นฉบับ 100%",
