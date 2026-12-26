@@ -28,6 +28,11 @@ SKILL_ROOTS = [
 
 # Core / flagship Thai summaries & custom quick-start prompts for Sakdinan's main workflows
 FEATURED_META = {
+    "minecraft-shader-clone-16x9": {
+        "cat": "core",
+        "thai": "แม่แบบ Prompt ชุดเต็ม 8 ขั้นตอนสำหรับหัวหน้าทีม Motion Graphics / Shader — ทำคลิปแนวนอน 16:9 สไตล์ Minecraft Shader โดยโคลนท่าทาง Storytelling การเคลื่อนกล้อง จังหวะการตัด และ Transition ให้เหมือนคลิปต้นฉบับ 100%",
+        "prompt": "ใช้สกิล minecraft-shader-clone-16x9 ทำคลิปแนวนอน 16:9 Minecraft Shader โดยโคลน Storytelling และ Transition 100% ตามขั้นตอน 1-8 จากคลิปต้นฉบับนี้ครับ",
+    },
     "minecraft-stickman": {
         "cat": "core",
         "thai": "สร้างคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps (ตัวละคร Style 3 + เท็กซ์เจอร์ & เสียงเกม Mojang แท้ + Top-Safe YouTube Shorts HUD + ซับ Kanit Black 1-2 คำ + ซิงก์เสียง ElevenLabs)",
